@@ -11,11 +11,11 @@ INCLUDES	= -Iinclude -I$(LIBFT_PATH) -I$(MLX)/includes
 LIBS		= $(LIBFT) $(MLX_LIB) -lSDL2 -lm
 
 OBJPATH		= obj/
-SRCS		=					\
-src/main.c						\
-src/utils.c						\
-src/parsing/read_file.c			\
-src/parsing/parse_file.c		\
+SRCS		=				\
+main.c						\
+parsing/utils.c				\
+parsing/read_file.c			\
+parsing/parse_file.c		\
 
 OBJS		= $(SRCS:%.c=$(OBJPATH)%.o)
 
