@@ -23,10 +23,7 @@ void	init_data(t_data *data)
 int	main(int ac, char **av)
 {
 	t_data	data;
-	int		i;
 
-	i = 0;
-	printf("%d\n", check_texture_format(av[1]));
 	init_data(&data);
 	if (check_filename(ac, av))
 		err_exit(&data, "File doesn't exist");

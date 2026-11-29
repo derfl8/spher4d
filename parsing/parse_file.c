@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/11/29 21:51:33 by abegou           ###   ########.fr       */
+/*   Updated: 2026/11/29 23:17:12 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,28 @@ int	check_texture_format(char *path)
 
 void	parse_texture(t_data *data, char **dst, char *str)
 {
-    
+    char    *path;
+    int     fd;
+
+    if (*dst)
+        err_exit(data, "Duplicate");
+    path = ft_strtrim(str, " ");
+    if (!path || ft_strchr(path, ' ') != NULL)
+    {
+        free(path);
+        err_exit(data, "Wrong path");
+    }
+    if (!check_texture_format(path))
+    {
+        free(path);
+        err_exit(data, "Wrong path");
+    }
+    fd = open(path, O_RDONLY);
+    if (fd == -1)
+    {
+        free(path);
+        err_exit(data, "Open failed");
+    }
+    close(fd);
+    *dst = path;
 }

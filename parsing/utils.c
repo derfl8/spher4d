@@ -87,5 +87,6 @@ int	is_wrong_number(char *numb)
 		if (!ft_isdigit(numb[i]))
 			return (1);
 	}
+	
 	return (0);
 }
