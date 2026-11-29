@@ -22,4 +22,7 @@ int		count_lines(char *path);
 void	fill_lines(t_data *data, char *path, int n);
 void	read_file(t_data *data, char *path);
 
+// parsing/parse_file.c
+int     check_texture_format(char *path);
+
 #endif

@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../header/spher4d.h"
 #include "libft.h"
-#include "spher4d.h"
 
 void	free_tab(char **tab)
 {
@@ -58,7 +58,7 @@ int	is_empty_line(char *line)
 int	dot_count(char *line, char c)
 {
 	const char	*tmp;
-	int i;
+	int			i;
 
 	if (!line)
 		return (0);
@@ -75,7 +75,7 @@ int	dot_count(char *line, char c)
 
 int	is_wrong_number(char *numb)
 {
-	int i;
+	int	i;
 
 	if (!numb)
 		return (1);
@@ -87,5 +87,5 @@ int	is_wrong_number(char *numb)
 		if (!ft_isdigit(numb[i]))
 			return (1);
 	}
-	return(0); 
+	return (0);
 }
