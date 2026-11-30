@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/11/30 20:43:44 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/11/30 22:20:43 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@
 
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
+
+# define FPS_GOAL 30
 
 // structs
 
@@ -73,5 +75,6 @@ typedef struct s_data
 	bool			key_table[SDL_NUM_SCANCODES];
 	bool			is_button_pressed;
 }					t_data;
+# include "hooks.h"
 
 #endif

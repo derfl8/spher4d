@@ -1,0 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hooks.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 21:41:58 by aldecour          #+#    #+#             */
+/*   Updated: 2026/11/30 22:03:53 by aldecour         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef HOOKS_H
+# define HOOKS_H
+
+# include "spher4d.h"
+
+struct s_data;
+
+void	key_up_hook(int key, void *param);
+void	key_down_hook(int key, void *param);
+void	hook_handler(struct s_data *data);
+
+#endif

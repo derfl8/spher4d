@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 19:35:43 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/11/30 22:20:26 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,27 +36,39 @@ char	**map_setup()
 	return (map);
 }
 
+void	data_setup(t_data *data)
+{
+	data->map.width = MAPWIDTH;
+	data->map.height = MAPHEIGHT;
+	data->map.map = map_setup();
+}
+
 void	mlx_setup(t_data *data)
 {
 	data->mlx = mlx_init();
-	mlx_window_create_info	info = {0};
-	info.title = "spher4d";
-	info.width = SWIDTH;
-	info.height = SHEIGHT;
+	mlx_window_create_info	info;
+	info = (mlx_window_create_info){
+		.title = "spher4d",
+		.width = SWIDTH,
+		.height = SHEIGHT,
+	};
 	data->win = mlx_new_window(data->mlx, &info);
 	data->img = mlx_new_image(data->mlx, SWIDTH, SHEIGHT);
+	mlx_set_fps_goal(data->mlx, FPS_GOAL);
 }
 
 int 	main(void)
 {
-	t_data	*data = ft_calloc(1, sizeof(*data));
-	data->map.width = MAPWIDTH;
-	data->map.height = MAPHEIGHT;
-	data->map.map = map_setup();
+	t_data	*data;
+
+	data = ft_calloc(1, sizeof(*data));
+	data_setup(data);
 	mlx_setup(data);
 
 	mlx_add_loop_hook(data->mlx, raycasting, (void*)data);
-	raycasting(data);
+	mlx_on_event(data->mlx, data->win, MLX_KEYDOWN, key_down_hook, data);
+	mlx_on_event(data->mlx, data->win, MLX_KEYUP, key_up_hook, data);
+
 	mlx_loop(data->mlx);
 
 	mlx_destroy_window(data->mlx, data->win);

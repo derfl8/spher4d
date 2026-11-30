@@ -51,7 +51,7 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 	make -C $(LIBFT_PATH) fclean
-	make -C $(MLX) fclean
+	#make -C $(MLX) fclean
 
 re: fclean all
 

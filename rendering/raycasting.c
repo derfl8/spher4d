@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 20:46:48 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:56:44 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,7 @@ void	raycasting(void *arg)
 	t_data	*data;
 
 	data = (t_data*)arg;
-	if (data->is_button_pressed)
-		hook_handler(data);
+	hook_handler(data);
 	p_coords = vec_init(5.0, 5.0);
 	dir = vec_init(-1, 0);
 	plane = vec_init(0, 0.66);
