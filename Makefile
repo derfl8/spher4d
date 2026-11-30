@@ -1,6 +1,6 @@
 NAME		= cub3D
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g -Ofast
+CFLAGS		= -Wall -Wextra -Werror -g
 
 MLX			= macroLibX
 MLX_LIB		= $(MLX)/libmlx.so
@@ -19,7 +19,7 @@ vector/vector_math2.c		\
 vector/vector_len.c			\
 vector/vector_angle.c		\
 vector/vec_alloc.c			\
-rendering/rendering_init.c	\
+rendering/mlx_hooks.c		\
 rendering/raycasting.c		\
 rendering/dda.c				\
 #parsing/parsing.c			\

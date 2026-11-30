@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:43:03 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/28 19:05:17 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:33:16 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 //hit
 double	dda_algo(t_dda_data data, t_vec delta_dist, t_intmap imap, t_map map)
 {
-	//double	perp_wall_dist;
 	bool	is_hit;
 	int		side;
 
@@ -39,8 +38,6 @@ double	dda_algo(t_dda_data data, t_vec delta_dist, t_intmap imap, t_map map)
 		}
 		if (map.map[imap.x][imap.y] > '0')
 			is_hit = true;
-		if (is_hit)
-			printf("wall hit at coords %d, %d\n", imap.x, imap.y);
 	}
 	if (side == SIDE_NS)
 		return (data.side_dist.x - delta_dist.x);
@@ -86,13 +83,12 @@ double	dda_start(t_vec *p_coords, t_vec ray_dir, t_map map)
 
 	imap.x = (int)p_coords->x;
 	imap.y = (int)p_coords->y;
-	if (ray_dir.x == 0 || ray_dir.y == 0)
-	{
-		ray_dir.x = 1e30;
-		ray_dir.y = 1e30;
-	}
-	delta_dist.x = fabs(1 / ray_dir.x);
-	delta_dist.y = fabs(1 / ray_dir.y);
+	delta_dist.x = 1e30;
+	if (ray_dir.x != 0)
+		delta_dist.x = fabs(1 / ray_dir.x);
+	delta_dist.y = 1e30;
+	if (ray_dir.y != 0)
+		delta_dist.y = fabs(1 / ray_dir.y);
 	data = dda_init(imap, delta_dist, ray_dir, *p_coords);
 	wall_dist = dda_algo(data, delta_dist, imap, map);
 	return (wall_dist);
