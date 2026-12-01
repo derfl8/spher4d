@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 19:29:48 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:19:41 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	move_player(t_data *data, bool is_forward)
 
 void	hook_handler(t_data *data)
 {
-	if (!data->is_button_pressed)
+	if (!data->buttons_pressed)
 		return ;
 	if (data->key_table[SDL_SCANCODE_ESCAPE] == true)
 	{

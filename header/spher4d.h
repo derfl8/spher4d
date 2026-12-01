@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/01 20:09:52 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:18:21 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,11 @@
 
 // macros
 
-//# define SWIDTH 1280
-//# define SHEIGHT 960
+# define SWIDTH 1280
+# define SHEIGHT 960
 
-# define SWIDTH 640
-# define SHEIGHT 480
+//# define SWIDTH 640
+//# define SHEIGHT 480
 
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
@@ -82,7 +82,7 @@ typedef struct s_data
 	mlx_window		win;
 	mlx_image		img;
 	bool			key_table[SDL_NUM_SCANCODES];
-	bool			is_button_pressed;
+	int				buttons_pressed;
 	int				side_hit;
 }					t_data;
 # include "hooks.h"
