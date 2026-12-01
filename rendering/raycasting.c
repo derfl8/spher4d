@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 19:27:33 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:13:01 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,10 @@ static void	draw_column(t_data *data, double wall_dist, int x)
 	int			pix_end;
 	mlx_color	color;
 
-	color.rgba = GREEN;
 	line_height = (int)(SHEIGHT / wall_dist);
+	color.rgba = GREEN;
+	if (data->side_hit == SIDE_EW)
+		color.g = color.g / 2;
 	pix_start = (line_height * -1) / 2 + SHEIGHT / 2;	
 	if (pix_start < 0)
 		pix_start = 0;
@@ -51,7 +53,7 @@ static void	ray_loop(t_data *data)
 		camera_x = (2 * x / (double)SWIDTH) - 1; 
 		res = vec_mult(*data->player.plane, camera_x);
 		ray_dir = vec_add(res, *data->player.dir);
-		wall_dist = dda_start(data->player.coords, ray_dir, data->map);
+		wall_dist = dda_start(data, ray_dir);
 		draw_column(data, wall_dist, x);
 		x++;
 	}

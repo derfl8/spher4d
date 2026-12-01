@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/01 19:26:33 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:09:52 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ typedef struct s_data
 	mlx_image		img;
 	bool			key_table[SDL_NUM_SCANCODES];
 	bool			is_button_pressed;
+	int				side_hit;
 }					t_data;
 # include "hooks.h"
 

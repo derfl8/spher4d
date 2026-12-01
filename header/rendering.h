@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:26:38 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 22:02:25 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:06:06 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ typedef struct s_dda_data
 
 void		raycasting(void *arg);
 //perform dda
-double		dda_start(t_vec *p_coords, t_vec ray_dir, struct s_map map);
+double		dda_start(struct s_data *data, t_vec ray_dir);
 void		hook_handler(struct s_data *data);
 
 #endif
