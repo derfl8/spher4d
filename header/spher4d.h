@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/11/30 22:20:43 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:53:10 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,20 @@
 
 // macros
 
-# define SWIDTH 640
-# define SHEIGHT 480
+# define SWIDTH 1280
+# define SHEIGHT 960
+
+//# define SWIDTH 640
+//# define SHEIGHT 480
 
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
 
 # define FPS_GOAL 30
+
+# define ROT_SPEED 0.1
+# define MOV_SPEED 0.5
+
 
 // structs
 
@@ -59,8 +66,10 @@ typedef struct s_map
 
 typedef struct s_player
 {
-	t_vec			coords;
 	char			spawn_dir;
+	t_vec			*coords;
+	t_vec			*dir;
+	t_vec			*plane;
 }					t_player;
 
 typedef struct s_data

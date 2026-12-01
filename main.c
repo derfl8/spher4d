@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 22:20:26 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:25:59 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,31 @@ char	**map_setup()
 	return (map);
 }
 
-void	data_setup(t_data *data)
+t_data	*data_setup(t_data *data)
 {
 	data->map.width = MAPWIDTH;
 	data->map.height = MAPHEIGHT;
 	data->map.map = map_setup();
+	data->player.coords = vec_init(5.0, 5.0);
+	data->player.dir = vec_init(-1, 0);
+	data->player.plane = vec_init(0, 0.66);
+	if (!data->player.coords || !data->player.dir || !data->player.plane)
+		return (NULL);
+	return (data);
+}
+
+void	free_data(t_data *data)
+{
+	mlx_destroy_window(data->mlx, data->win);
+	mlx_destroy_image(data->mlx, data->img);
+	mlx_destroy_context(data->mlx);
+	for (int i = 0; i < MAPHEIGHT; i++)
+		free(data->map.map[i]);
+	free(data->player.coords);
+	free(data->player.dir);
+	free(data->player.plane);
+	free(data->map.map);
+	free(data);
 }
 
 void	mlx_setup(t_data *data)
@@ -62,21 +82,18 @@ int 	main(void)
 	t_data	*data;
 
 	data = ft_calloc(1, sizeof(*data));
-	data_setup(data);
+	data = data_setup(data);
+	if (!data)
+		return (1);
 	mlx_setup(data);
 
 	mlx_add_loop_hook(data->mlx, raycasting, (void*)data);
 	mlx_on_event(data->mlx, data->win, MLX_KEYDOWN, key_down_hook, data);
 	mlx_on_event(data->mlx, data->win, MLX_KEYUP, key_up_hook, data);
+	mlx_on_event(data->mlx, data->win, MLX_WINDOW_EVENT, window_hook, data);
 
 	mlx_loop(data->mlx);
 
-	mlx_destroy_window(data->mlx, data->win);
-	mlx_destroy_image(data->mlx, data->img);
-	mlx_destroy_context(data->mlx);
-	for (int i = 0; i < MAPHEIGHT; i++)
-		free(data->map.map[i]);
-	free(data->map.map);
-	free(data);
+	free_data(data);
 	return (0);
 }

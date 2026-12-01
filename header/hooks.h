@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:41:58 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 22:03:53 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:18:13 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ struct s_data;
 
 void	key_up_hook(int key, void *param);
 void	key_down_hook(int key, void *param);
+void	window_hook(int event, void *param);
 void	hook_handler(struct s_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/30 21:56:44 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:40:34 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static void	draw_column(t_data *data, double wall_dist, int x)
 	int			pix_end;
 	mlx_color	color;
 
-	color = (mlx_color){ .rgba = GREEN};
+	color.rgba = GREEN;
 	line_height = (int)(SHEIGHT / wall_dist);
 	pix_start = (line_height * -1) / 2 + SHEIGHT / 2;	
 	if (pix_start < 0)
@@ -37,19 +37,21 @@ static void	draw_column(t_data *data, double wall_dist, int x)
 	}
 }
 
-static void	ray_loop(t_vec *p_coords, t_vec *dir, t_vec *plane, t_data *data)
+static void	ray_loop(t_data *data)
 {
 	int			x;
 	double		camera_x;
 	double		wall_dist;
 	t_vec		ray_dir;
+	t_vec		res;
 
 	x = 0;
 	while (x < SWIDTH)
 	{
 		camera_x = (2 * x / (double)SWIDTH) - 1; 
-		ray_dir = vec_add(vec_mult(*plane, camera_x), *dir);
-		wall_dist = dda_start(p_coords, ray_dir, data->map);
+		res = vec_mult(*data->player.plane, camera_x);
+		ray_dir = vec_add(res, *data->player.dir);
+		wall_dist = dda_start(data->player.coords, ray_dir, data->map);
 		draw_column(data, wall_dist, x);
 		x++;
 	}
@@ -57,23 +59,14 @@ static void	ray_loop(t_vec *p_coords, t_vec *dir, t_vec *plane, t_data *data)
 
 void	raycasting(void *arg)
 {
-	t_vec	*p_coords;
-	t_vec	*dir;
-	t_vec	*plane;
-	t_data	*data;
+	t_data		*data;
+	mlx_color	color;
 
 	data = (t_data*)arg;
+	color.rgba = BLACK;
 	hook_handler(data);
-	p_coords = vec_init(5.0, 5.0);
-	dir = vec_init(-1, 0);
-	plane = vec_init(0, 0.66);
-	if (!p_coords || !dir || !plane)
-		return ;
-	ray_loop(p_coords, dir, plane, data);
-	mlx_clear_window(data->mlx, data->win, (mlx_color){ .rgba = BLACK});
+	mlx_clear_image(data->mlx, data->img, color);
+	ray_loop(data);
+	mlx_clear_window(data->mlx, data->win, color);
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
-
-	free(p_coords);
-	free(dir);
-	free(plane);
 }

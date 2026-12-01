@@ -19,7 +19,8 @@ vector/vector_math2.c		\
 vector/vector_len.c			\
 vector/vector_angle.c		\
 vector/vec_alloc.c			\
-rendering/mlx_hooks.c		\
+hooks/mlx_hooks.c			\
+hooks/hooks_handling.c		\
 rendering/raycasting.c		\
 rendering/dda.c				\
 #parsing/parsing.c			\
