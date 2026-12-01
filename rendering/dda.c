@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:43:03 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 17:31:08 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:23:23 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ double	dda_algo(t_dda_data data, t_vec delta_dist, t_intmap imap, t_map map)
 			imap.y += data.step.y;
 			side = SIDE_EW;
 		}
-		if (map.map[imap.x][imap.y] > '0')
+		if (map.map[imap.x][imap.y] == '1')
 			is_hit = true;
 	}
 	if (side == SIDE_NS)
