@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:41:58 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 17:18:13 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:28:19 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,14 @@
 # include "spher4d.h"
 
 struct s_data;
+
+typedef enum	e_direction
+{
+	DIR_FORWARD,
+	DIR_BACKWARD,
+	DIR_LEFT,
+	DIR_RIGHT,
+}				t_direction;
 
 void	key_up_hook(int key, void *param);
 void	key_down_hook(int key, void *param);
