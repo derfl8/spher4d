@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/03 14:23:39 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:19:57 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,40 +18,39 @@ void	rotate_view(t_data *data, double rot_speed)
 	vec_rotate(data->player.plane, rot_speed);
 }
 
-t_intmap	handle_side_dir(t_data *data, t_direction direction, t_vec tmp_dir)
+t_intmap	handle_side_dir(t_data *data, t_direction direction, t_vec *dir)
 {
 	t_intmap	new_pos;
 
-	vec_rotate(&tmp_dir, M_PI / 2);
 	if (direction == DIR_LEFT)
 	{
-		new_pos.x = (int)(data->player.coords->x + tmp_dir.x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y + tmp_dir.y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y - dir->y * MOV_SPEED);
 	}
 	else
 	{
-		new_pos.x = (int)(data->player.coords->x - tmp_dir.x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y - tmp_dir.y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y + dir->y * MOV_SPEED);
 	}
 	return (new_pos);
 }
 
-t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *tmp_dir)
+t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *dir)
 {
 	t_intmap	new_pos;
 
 	if (direction == DIR_FORWARD)
 	{
-		new_pos.x = (int)(data->player.coords->x + tmp_dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y + tmp_dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y + dir->y * MOV_SPEED);
 	}
 	else if (direction == DIR_BACKWARD)
 	{
-		new_pos.x = (int)(data->player.coords->x - tmp_dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y - tmp_dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y - dir->y * MOV_SPEED);
 	}
 	else
-		new_pos = handle_side_dir(data, direction, *tmp_dir);
+		new_pos = handle_side_dir(data, direction, data->player.plane);
 	return (new_pos);
 }
 
@@ -59,11 +58,8 @@ void	move_player(t_data *data, t_direction direction)
 {
 	t_intmap	new;
 	t_intmap	current;
-	t_vec		tmp_dir;
 
-	tmp_dir.x = data->player.dir->x;
-	tmp_dir.y = data->player.dir->y;
-	new = pick_direction(data, direction, &tmp_dir);
+	new = pick_direction(data, direction, data->player.dir);
 	current.x = (int) data->player.coords->x;
 	current.y = (int) data->player.coords->y;
 	if (direction == DIR_FORWARD)
@@ -80,20 +76,19 @@ void	move_player(t_data *data, t_direction direction)
 		if (data->map.map[current.x][new.y] != '1')
 			data->player.coords->y -= data->player.dir->y * MOV_SPEED;
 	}
-	vec_rotate(&tmp_dir, M_PI / 2);
 	if (direction == DIR_LEFT)
 	{
 		if (data->map.map[new.x][current.y] != '1')
-			data->player.coords->x += tmp_dir.x * MOV_SPEED;
+			data->player.coords->x -= data->player.plane->x * MOV_SPEED;
 		if (data->map.map[current.x][new.y] != '1')
-			data->player.coords->y += tmp_dir.y * MOV_SPEED;
+			data->player.coords->y -= data->player.plane->y * MOV_SPEED;
 	}
 	else if (direction == DIR_RIGHT)
 	{
 		if (data->map.map[new.x][current.y] != '1')
-			data->player.coords->x -= tmp_dir.x * MOV_SPEED;
+			data->player.coords->x += data->player.plane->x * MOV_SPEED;
 		if (data->map.map[current.x][new.y] != '1')
-			data->player.coords->y -= tmp_dir.y * MOV_SPEED;
+			data->player.coords->y += data->player.plane->y * MOV_SPEED;
 	}
 }
 
