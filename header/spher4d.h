@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/02 19:31:53 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:18:18 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 
 # include "vector.h"
 # include "rendering.h"
+# include "hooks.h"
 
 // macros
 
@@ -39,10 +40,15 @@
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
 
-# define FPS_GOAL 30
+# define FPS_GOAL 40
 
-# define ROT_SPEED 0.1
-# define MOV_SPEED 0.2
+# define ROT_SPEED 0.09
+# define MOV_SPEED 0.15
+
+# define RED 0xFF0000FF
+# define GREEN 0x00FF00FF
+# define BLUE 0x0000FFFF
+# define BLACK 0x00000000
 
 
 // structs
@@ -53,8 +59,8 @@ typedef struct s_texture
 	char			*so;
 	char			*we;
 	char			*ea;
-	int				sky;
-	int				floor;
+	mlx_color		sky;
+	mlx_color		floor;
 }					t_texture;
 
 typedef struct s_map
@@ -85,6 +91,5 @@ typedef struct s_data
 	int				buttons_pressed;
 	int				side_hit;
 }					t_data;
-# include "hooks.h"
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 17:25:59 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:12:17 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ t_data	*data_setup(t_data *data)
 	data->player.coords = vec_init(5.0, 5.0);
 	data->player.dir = vec_init(-1, 0);
 	data->player.plane = vec_init(0, 0.66);
+	data->texture.sky = (mlx_color) { .rgba = BLUE};
+	data->texture.floor = (mlx_color) { .rgba = RED};
 	if (!data->player.coords || !data->player.dir || !data->player.plane)
 		return (NULL);
 	return (data);

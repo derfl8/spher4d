@@ -6,14 +6,11 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/02 21:12:44 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:23:39 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/hooks.h"
-
-# define FORWARD 1
-# define BACKWARD 0
 
 void	rotate_view(t_data *data, double rot_speed)
 {
@@ -28,13 +25,13 @@ t_intmap	handle_side_dir(t_data *data, t_direction direction, t_vec tmp_dir)
 	vec_rotate(&tmp_dir, M_PI / 2);
 	if (direction == DIR_LEFT)
 	{
-		new_pos.x = (int) (data->player.coords->x + tmp_dir.x * MOV_SPEED);
-		new_pos.y = (int) (data->player.coords->y + tmp_dir.y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + tmp_dir.x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y + tmp_dir.y * MOV_SPEED);
 	}
 	else
 	{
-		new_pos.x = (int) (data->player.coords->x - tmp_dir.x * MOV_SPEED);
-		new_pos.y = (int) (data->player.coords->y - tmp_dir.y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - tmp_dir.x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y - tmp_dir.y * MOV_SPEED);
 	}
 	return (new_pos);
 }
@@ -45,13 +42,13 @@ t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *tmp_dir)
 
 	if (direction == DIR_FORWARD)
 	{
-		new_pos.x = (int) (data->player.coords->x + tmp_dir->x * MOV_SPEED);
-		new_pos.y = (int) (data->player.coords->y + tmp_dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + tmp_dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y + tmp_dir->y * MOV_SPEED);
 	}
 	else if (direction == DIR_BACKWARD)
 	{
-		new_pos.x = (int) (data->player.coords->x - tmp_dir->x * MOV_SPEED);
-		new_pos.y = (int) (data->player.coords->y - tmp_dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - tmp_dir->x * MOV_SPEED);
+		new_pos.y = (int)(data->player.coords->y - tmp_dir->y * MOV_SPEED);
 	}
 	else
 		new_pos = handle_side_dir(data, direction, *tmp_dir);
@@ -106,7 +103,7 @@ void	hook_handler(t_data *data)
 		return ;
 	if (data->key_table[SDL_SCANCODE_ESCAPE] == true)
 	{
-		printf("bye!\n");		//TODO unpolite that shit
+		printf("bye!\n");
 		mlx_loop_end(data->mlx);
 	}
 	else if (data->key_table[SDL_SCANCODE_LEFT] == true)

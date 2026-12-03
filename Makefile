@@ -13,7 +13,6 @@ LIBS		= $(LIBFT) $(MLX_LIB) -lSDL2 -lm
 OBJPATH		= obj/
 SRCS		=				\
 main.c						\
-vector/vector_utils.c		\
 vector/vector_math.c		\
 vector/vector_math2.c		\
 vector/vector_len.c			\
