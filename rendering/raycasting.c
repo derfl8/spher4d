@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/03 14:19:59 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:36:47 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,28 +24,56 @@ static void	draw_floor(t_data *data)
 		SWIDTH, SHEIGHT / 2, data->texture.floor);
 }
 
-static void	draw_column(t_data *data, double wall_dist, int x)
+static void draw_from_texture(t_data *data, double wall_x, int scr_x, int tex_x, int line_height)
 {
-	int			line_height;
 	int			pix_start;
 	int			pix_end;
 	mlx_color	color;
+	double		step;
+	double		tex_pos;
 
-	line_height = (int)(SHEIGHT / wall_dist);
-	color.rgba = GREEN;
-	if (data->side_hit == SIDE_EW)
-		color.g = color.g / 2;
+	(void) wall_x;
+	(void) tex_x;
 	pix_start = (line_height * -1) / 2 + SHEIGHT / 2;
 	if (pix_start < 0)
 		pix_start = 0;
 	pix_end = line_height / 2 + SHEIGHT / 2;
 	if (pix_end >= SHEIGHT)
 		pix_end = SHEIGHT - 1;
+	step = 1.0 * data->texture.no.x / line_height;
+	tex_pos = (pix_start - SHEIGHT / 2 + line_height / 2) * step;
 	while (pix_start < pix_end)
 	{
-		mlx_set_image_pixel(data->mlx, data->img, x, pix_start, color);
+		color = mlx_get_image_pixel(data->mlx, data->texture.no.img, tex_x, (int)tex_pos);
+		if (data->side_hit == SIDE_EW)
+		{
+			color.r = color.r / 2;
+			color.g = color.g / 2;
+			color.b = color.b / 2;
+		}
+		mlx_set_image_pixel(data->mlx, data->img, scr_x, pix_start, color);
+		tex_pos += step;
 		pix_start++;
 	}
+}
+
+static void	draw_column(t_data *data, double wall_dist, int x, t_vec ray_dir)
+{
+	int		line_height;
+	double	wall_x;
+	int		tex_x;
+
+	line_height = (int)(SHEIGHT / wall_dist);
+	if (data->side_hit == SIDE_NS)
+		wall_x = data->player.coords->y + wall_dist * ray_dir.y;
+	else
+		wall_x = data->player.coords->x + wall_dist * ray_dir.x;
+	wall_x -= (int) wall_x;
+	tex_x = (int)(wall_x * (float)data->texture.no.x);
+	if ((data->side_hit == SIDE_NS && ray_dir.x > 0)
+		|| (data->side_hit == SIDE_EW && ray_dir.y < 0))
+		tex_x = data->texture.no.x - tex_x - 1;
+	draw_from_texture(data, wall_x, x, tex_x, line_height);
 }
 
 static void	ray_loop(t_data *data)
@@ -65,7 +93,7 @@ static void	ray_loop(t_data *data)
 		res = vec_mult(*data->player.plane, camera_x);
 		ray_dir = vec_add(res, *data->player.dir);
 		wall_dist = dda_start(data, ray_dir);
-		draw_column(data, wall_dist, x);
+		draw_column(data, wall_dist, x, ray_dir);
 		x++;
 	}
 }

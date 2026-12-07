@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/03 14:30:36 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:09:39 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,14 +53,22 @@
 
 // structs
 
+typedef struct s_file_texture
+{
+	int				x;
+	int				y;
+	mlx_image		img;
+	char			*path;
+}					t_file_texture;
+
 typedef struct s_texture
 {
-	char			*no;
-	char			*so;
-	char			*we;
-	char			*ea;
 	mlx_color		sky;
 	mlx_color		floor;
+	t_file_texture	no;
+	t_file_texture	so;
+	t_file_texture	we;
+	t_file_texture	ea;
 }					t_texture;
 
 typedef struct s_map
