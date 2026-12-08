@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/07 16:05:15 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:35:41 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ t_intmap	handle_side_dir(t_data *data, t_direction direction, t_vec *dir)
 
 	if (direction == DIR_LEFT)
 	{
-		new_pos.x = (int)(data->player.coords->x - dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y - dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - dir->x * (MOV_SPEED + 0.2));
+		new_pos.y = (int)(data->player.coords->y - dir->y * (MOV_SPEED + 0.2));
 	}
 	else
 	{
-		new_pos.x = (int)(data->player.coords->x + dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y + dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + dir->x * (MOV_SPEED + 0.2));
+		new_pos.y = (int)(data->player.coords->y + dir->y * (MOV_SPEED + 0.2));
 	}
 	return (new_pos);
 }
@@ -41,13 +41,13 @@ t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *dir)
 
 	if (direction == DIR_FORWARD)
 	{
-		new_pos.x = (int)(data->player.coords->x + dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y + dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x + dir->x * (MOV_SPEED + 0.2));
+		new_pos.y = (int)(data->player.coords->y + dir->y * (MOV_SPEED + 0.2));
 	}
 	else if (direction == DIR_BACKWARD)
 	{
-		new_pos.x = (int)(data->player.coords->x - dir->x * MOV_SPEED);
-		new_pos.y = (int)(data->player.coords->y - dir->y * MOV_SPEED);
+		new_pos.x = (int)(data->player.coords->x - dir->x * (MOV_SPEED + 0.2));
+		new_pos.y = (int)(data->player.coords->y - dir->y * (MOV_SPEED + 0.2));
 	}
 	else
 		new_pos = handle_side_dir(data, direction, data->player.plane);

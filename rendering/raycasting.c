@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/07 17:36:47 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:41:46 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,14 @@ static void draw_from_texture(t_data *data, double wall_x, int scr_x, int tex_x,
 	pix_end = line_height / 2 + SHEIGHT / 2;
 	if (pix_end >= SHEIGHT)
 		pix_end = SHEIGHT - 1;
-	step = 1.0 * data->texture.no.x / line_height;
+	step = 1.0 * data->texture.no.y / line_height;
 	tex_pos = (pix_start - SHEIGHT / 2 + line_height / 2) * step;
+	if (scr_x == SWIDTH / 2)
+	{
+		printf("pix_start: %d - ", pix_start);
+		printf("pix_end: %d - ", pix_end);
+		printf("line_height: %d\n", line_height);
+	}
 	while (pix_start < pix_end)
 	{
 		color = mlx_get_image_pixel(data->mlx, data->texture.no.img, tex_x, (int)tex_pos);
