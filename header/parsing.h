@@ -23,7 +23,7 @@ void	fill_lines(t_data *data, char *path, int n);
 void	read_file(t_data *data, char *path);
 
 // parsing/parse_file.c
-int     check_texture_format(char *path);
+int		check_texture_format(char *path);
 void	parse_texture(t_data *data, char **dst, char *str);
 
 #endif

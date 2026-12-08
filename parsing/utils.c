@@ -27,10 +27,10 @@ void	free_tab(char **tab)
 
 void	err_exit(t_data *data, char *err_msg)
 {
-	free(data->texture.ea);
-	free(data->texture.we);
-	free(data->texture.so);
-	free(data->texture.no);
+	free(data->texture.ea.path);
+	free(data->texture.we.path);
+	free(data->texture.so.path);
+	free(data->texture.no.path);
 	free_tab(data->map.map);
 	free_tab(data->lines);
 	write(2, "Error\n", 6);
@@ -87,6 +87,5 @@ int	is_wrong_number(char *numb)
 		if (!ft_isdigit(numb[i]))
 			return (1);
 	}
-	
 	return (0);
 }

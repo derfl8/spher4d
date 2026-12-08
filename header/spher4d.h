@@ -15,19 +15,18 @@
 
 // libs
 
-# include "../macroLibX/includes/mlx.h"
 # include "../libft/libft.h"
+# include "../macroLibX/includes/mlx.h"
+# include "hooks.h"
+# include "rendering.h"
+# include "vector.h"
+# include <SDL2/SDL_scancode.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <SDL2/SDL_scancode.h>
-
-# include "vector.h"
-# include "rendering.h"
-# include "hooks.h"
 
 // macros
 
@@ -49,7 +48,6 @@
 # define GREEN 0x00FF00FF
 # define BLUE 0x0000FFFF
 # define BLACK 0x00000000
-
 
 // structs
 
@@ -99,5 +97,15 @@ typedef struct s_data
 	int				buttons_pressed;
 	int				side_hit;
 }					t_data;
+
+// main.c
+void				init_data(t_data *data);
+
+// utils.c
+void				free_tab(char **tab);
+void				err_exit(t_data *data, char *err_msg);
+int					is_empty_line(char *line);
+int					dot_count(char *line, char c);
+int					is_wrong_number(char *numb);
 
 #endif

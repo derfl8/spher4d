@@ -16,8 +16,8 @@
 void	init_data(t_data *data)
 {
 	ft_bzero(data, sizeof(t_data));
-	data->texture.floor = -1;
-	data->texture.sky = -1;
+	// data->texture.floor = -1;
+	// data->texture.sky = -1;
 }
 
 int	main(int ac, char **av)

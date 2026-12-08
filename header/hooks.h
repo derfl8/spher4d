@@ -17,13 +17,13 @@
 
 struct s_data;
 
-typedef enum	e_direction
+typedef enum e_direction
 {
 	DIR_FORWARD,
 	DIR_BACKWARD,
 	DIR_LEFT,
 	DIR_RIGHT,
-}				t_direction;
+}		t_direction;
 
 void	key_up_hook(int key, void *param);
 void	key_down_hook(int key, void *param);

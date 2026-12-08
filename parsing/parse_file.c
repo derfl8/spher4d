@@ -33,28 +33,28 @@ int	check_texture_format(char *path)
 
 void	parse_texture(t_data *data, char **dst, char *str)
 {
-    char    *path;
-    int     fd;
+	char	*path;
+	int		fd;
 
-    if (*dst)
-        err_exit(data, "Duplicate");
-    path = ft_strtrim(str, " ");
-    if (!path || ft_strchr(path, ' ') != NULL)
-    {
-        free(path);
-        err_exit(data, "Wrong path");
-    }
-    if (!check_texture_format(path))
-    {
-        free(path);
-        err_exit(data, "Wrong path");
-    }
-    fd = open(path, O_RDONLY);
-    if (fd == -1)
-    {
-        free(path);
-        err_exit(data, "Open failed");
-    }
-    close(fd);
-    *dst = path;
+	if (*dst)
+		err_exit(data, "Duplicate");
+	path = ft_strtrim(str, " ");
+	if (!path || ft_strchr(path, ' ') != NULL)
+	{
+		free(path);
+		err_exit(data, "Wrong path");
+	}
+	if (!check_texture_format(path))
+	{
+		free(path);
+		err_exit(data, "Wrong path");
+	}
+	fd = open(path, O_RDONLY);
+	if (fd == -1)
+	{
+		free(path);
+		err_exit(data, "Open failed");
+	}
+	close(fd);
+	*dst = path;
 }
