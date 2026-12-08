@@ -25,7 +25,6 @@ hooks/mlx_hooks.c			\
 hooks/hooks_handling.c		\
 rendering/raycasting.c		\
 rendering/dda.c				\
-#parsing/parsing.c			\
 
 OBJS		= $(SRCS:%.c=$(OBJPATH)%.o)
 

@@ -22,7 +22,7 @@
 # include "vector.h"
 # include <SDL2/SDL_scancode.h>
 # include <fcntl.h>
-# include <limits.h>
+# include <limits.h>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -106,6 +106,6 @@ void				free_tab(char **tab);
 void				err_exit(t_data *data, char *err_msg);
 int					is_empty_line(char *line);
 int					dot_count(char *line, char c);
-int					is_wrong_number(char *numb);
+int					get_number(char *numb);
 
 #endif

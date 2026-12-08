@@ -12,21 +12,21 @@
 
 #include "header/parsing.h"
 #include "header/spher4d.h"
+#include <stdio.h>
 
 void	init_data(t_data *data)
 {
 	ft_bzero(data, sizeof(t_data));
-	// data->texture.floor = -1;
-	// data->texture.sky = -1;
 }
 
 int	main(int ac, char **av)
 {
 	t_data	data;
 
+	printf("%d\n", get_number(av[1]));
 	init_data(&data);
 	if (check_filename(ac, av))
-		err_exit(&data, "File doesn't exist");
+		err_exit(&data, "Usage: ./cub3D <map.cub>");
 	read_file(&data, av[1]);
 	free_tab(data.lines);
 	return (0);
