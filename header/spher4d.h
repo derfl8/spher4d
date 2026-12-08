@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/08 18:25:03 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:07:50 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 // libs
 
 # include "../macroLibX/includes/mlx.h"
+# include "../macroLibX/includes/mlx_extended.h"
 # include "../libft/libft.h"
 # include <fcntl.h>
 # include <limits.h>
@@ -40,7 +41,7 @@
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
 
-# define FPS_GOAL 40
+# define FPS_GOAL 60
 
 # define ROT_SPEED 0.09
 # define MOV_SPEED 0.15
