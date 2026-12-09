@@ -29,4 +29,9 @@ void	parse_color(t_data *data, mlx_color *dst, char *str);
 void	parse_line(t_data *data, char *line);
 int     parse_data(t_data *data);
 
+// parsing/map.c
+int     line_map_start(t_data *data, int i);
+int     map_height(t_data *data, int i);
+
+
 #endif

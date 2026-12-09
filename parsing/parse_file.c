@@ -6,12 +6,11 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/09 20:36:23 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/09 22:13:35 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/parsing.h"
-#include "libft.h"
 
 int	check_texture_format(char *path)
 {
@@ -98,9 +97,9 @@ void	parse_line(t_data *data, char *line)
 		parse_texture(data, &data->texture.ea.path, line + 3);
 	else if (!ft_strncmp(line, "WE ", 3))
 		parse_texture(data, &data->texture.we.path, line + 3);
-	else if (!ft_strncmp(line, "F ", 3))
+	else if (!ft_strncmp(line, "F ", 2))
 		parse_color(data, &data->texture.floor, line + 2);
-	else if (!ft_strncmp(line, "C ", 3))
+	else if (!ft_strncmp(line, "C ", 2))
 		parse_color(data, &data->texture.sky, line + 2);
 	else
 		err_exit(data, "Unknown or missing element");

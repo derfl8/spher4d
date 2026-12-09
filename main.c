@@ -12,7 +12,6 @@
 
 #include "header/parsing.h"
 #include "header/spher4d.h"
-#include <stdio.h>
 
 void	init_data(t_data *data)
 {
@@ -22,24 +21,25 @@ void	init_data(t_data *data)
 int	main(int ac, char **av)
 {
 	t_data	data;
-	int		map_start;
+	int		map;
 
 	init_data(&data);
 	if (check_filename(ac, av))
 		err_exit(&data, "Usage: ./cub3D <map.cub>");
 	read_file(&data, av[1]);
-	map_start = parse_data(&data);
-	printf("NO: [%s]\n", data.texture.no.path);
-	printf("SO: [%s]\n", data.texture.so.path);
-	printf("WE: [%s]\n", data.texture.we.path);
-	printf("EA: [%s]\n", data.texture.ea.path);
-	printf("F: %08x\n", data.texture.floor.rgba);
-	printf("C: %08x\n", data.texture.sky.rgba);
-	printf("map start: %d -> [%s]\n", map_start, data.lines[map_start]);
-	free(data.texture.no.path);
-	free(data.texture.so.path);
-	free(data.texture.we.path);
-	free(data.texture.ea.path);
+	// DEBUG THINGS
+	// map = parse_data(&data); 
+	// printf("NO: [%s]\n", data.texture.no.path);
+	// printf("SO: [%s]\n", data.texture.so.path);
+	// printf("WE: [%s]\n", data.texture.we.path);
+	// printf("EA: [%s]\n", data.texture.ea.path);
+	// printf("F: %08x\n", data.texture.floor.rgba);
+	// printf("C: %08x\n", data.texture.sky.rgba);
+	// printf("map: %d -> [%s]\n", map, data.lines[map]);
+	// free(data.texture.no.path);
+	// free(data.texture.so.path);
+	// free(data.texture.we.path);
+	// free(data.texture.ea.path);
 	free_tab(data.lines);
 	return (0);
 }
