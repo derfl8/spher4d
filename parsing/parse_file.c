@@ -6,11 +6,12 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/09 18:02:54 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/09 18:39:55 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/parsing.h"
+#include "libft.h"
 
 int	check_texture_format(char *path)
 {
@@ -85,4 +86,22 @@ void	parse_color(t_data *data, mlx_color *dst, char *str)
 	dst->b = get_number(color[2]);
 	dst->a = 255;
 	free_tab(color);
+}
+
+void	parse_line(t_data *data, char *line)
+{
+	if (!ft_strncmp(line, "NO", 3))
+		parse_texture(data, &data->texture.no.path, line + 3);
+	else if (!ft_strncmp(line, "SO", 3))
+		parse_texture(data, &data->texture.so.path, line + 3);
+	else if (!ft_strncmp(line, "EA", 3))
+		parse_texture(data, &data->texture.ea.path, line + 3);
+	else if (!ft_strncmp(line, "WE", 3))
+		parse_texture(data, &data->texture.we.path, line + 3);
+	else if (!ft_strncmp(line, "F", 3))
+		parse_color(data, &data->texture.floor, line + 2);
+	else if (!ft_strncmp(line, "C", 3))
+		parse_color(data, &data->texture.sky, line + 2);
+	else
+		err_exit(data, "idk wtf is this shit bro learn how to do a .cub plz ");
 }

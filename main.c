@@ -23,7 +23,6 @@ int	main(int ac, char **av)
 {
 	t_data	data;
 
-	printf("%d\n", get_number(av[1]));
 	init_data(&data);
 	if (check_filename(ac, av))
 		err_exit(&data, "Usage: ./cub3D <map.cub>");
