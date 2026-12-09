@@ -6,12 +6,11 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/11/29 23:17:12 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/09 18:02:54 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/parsing.h"
-#include "libft.h"
 
 int	check_texture_format(char *path)
 {
@@ -57,4 +56,33 @@ void	parse_texture(t_data *data, char **dst, char *str)
 	}
 	close(fd);
 	*dst = path;
+}
+
+void	parse_color(t_data *data, mlx_color *dst, char *str)
+{
+	char	**color;
+
+	if (dst->rgba != 0)
+		err_exit(data, "Already read");
+	if (dot_count(str, ',') != 2)
+		err_exit(data, "Wrong color argument");
+	color = ft_split(str, ',');
+	if (!color)
+		err_exit(data, "Malloc failed");
+	if (!color[0] || !color[1] || !color[2])
+	{
+		free_tab(color);
+		err_exit(data, "Wrong color arugment");
+	}
+	if (get_number(color[0]) == -1 || get_number(color[1]) == -1
+		|| get_number(color[2]) == -1)
+	{
+		free_tab(color);
+		err_exit(data, "Wrong color argument");
+	}
+	dst->r = get_number(color[0]);
+	dst->g = get_number(color[1]);
+	dst->b = get_number(color[2]);
+	dst->a = 255;
+	free_tab(color);
 }

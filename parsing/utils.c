@@ -11,8 +11,6 @@
 /* ************************************************************************** */
 
 #include "../header/spher4d.h"
-#include "libft.h"
-#include <stdlib.h>
 
 void	free_tab(char **tab)
 {
@@ -76,18 +74,21 @@ int	dot_count(char *line, char c)
 
 int	get_number(char *numb)
 {
-	int	i;
-	char *trimmd;
+	int		i;
+	char	*trimmd;
 
 	if (!numb)
 		return (-1);
 	trimmd = ft_strtrim(numb, " ");
 	i = ft_strlen(trimmd);
 	if (i > 3 || i == 0)
+	{
+		free(trimmd);
 		return (-1);
+	}
 	while (i-- > 0)
 	{
-		if (!ft_isdigit(numb[i]))
+		if (!ft_isdigit(trimmd[i]))
 		{
 			free(trimmd);
 			return (-1);
