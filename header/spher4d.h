@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/08 22:07:50 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:47:08 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 
 # include "../macroLibX/includes/mlx.h"
 # include "../macroLibX/includes/mlx_extended.h"
+# include "../macroLibX/includes/mlx_keycodes.h"
 # include "../libft/libft.h"
 # include <fcntl.h>
 # include <limits.h>
@@ -24,7 +25,6 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <SDL2/SDL_scancode.h>
 
 # include "vector.h"
 # include "rendering.h"
@@ -41,7 +41,9 @@
 # define MAPWIDTH 10
 # define MAPHEIGHT 10
 
-# define FPS_GOAL 60
+//DO NOT SET TO ANYTHING HIGER THAN 40
+//unless you're not epileptic
+# define FPS_GOAL 40
 
 # define ROT_SPEED 0.09
 # define MOV_SPEED 0.15
@@ -96,7 +98,7 @@ typedef struct s_data
 	mlx_context		mlx;
 	mlx_window		win;
 	mlx_image		img;
-	bool			key_table[SDL_NUM_SCANCODES];
+	bool			key_table[MLX_KEY_RGUI];
 	int				buttons_pressed;
 	int				side_hit;
 }					t_data;

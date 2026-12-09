@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/08 18:35:41 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:03:05 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,21 +96,21 @@ void	hook_handler(t_data *data)
 {
 	if (!data->buttons_pressed)
 		return ;
-	if (data->key_table[SDL_SCANCODE_ESCAPE] == true)
+	if (data->key_table[MLX_KEY_ESCAPE] == true)
 	{
 		printf("bye!\n");
 		mlx_loop_end(data->mlx);
 	}
-	else if (data->key_table[SDL_SCANCODE_LEFT] == true)
+	else if (data->key_table[MLX_KEY_LEFT] == true)
 		rotate_view(data, ROT_SPEED);
-	else if (data->key_table[SDL_SCANCODE_RIGHT] == true)
+	else if (data->key_table[MLX_KEY_RIGHT] == true)
 		rotate_view(data, -ROT_SPEED);
-	if (data->key_table[SDL_SCANCODE_W] == true)
+	if (data->key_table[MLX_KEY_W] == true)
 		move_player(data, DIR_FORWARD);
-	if (data->key_table[SDL_SCANCODE_S] == true)
+	if (data->key_table[MLX_KEY_S] == true)
 		move_player(data, DIR_BACKWARD);
-	if (data->key_table[SDL_SCANCODE_A] == true)
+	if (data->key_table[MLX_KEY_A] == true)
 		move_player(data, DIR_LEFT);
-	if (data->key_table[SDL_SCANCODE_D] == true)
+	if (data->key_table[MLX_KEY_D] == true)
 		move_player(data, DIR_RIGHT);
 }

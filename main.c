@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/06 19:52:34 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:45:32 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,13 @@ t_data	*data_setup(t_data *data)
 	data->player.plane = vec_init(0, 0.66);
 	if (!data->player.coords || !data->player.dir || !data->player.plane)
 		return (NULL);
-	data->texture.sky = (mlx_color) { .rgba = BLUE};
-	data->texture.floor = (mlx_color) { .rgba = RED};
+	data->texture.sky.rgba = BLUE;
+	data->texture.floor.rgba = GREEN;
+	data->texture.floor.g /= 2;
 	data->texture.no.path = "anomalocaris.png";	//test init
+	data->texture.so.path = "opabinia.jpg";	//test init
+	data->texture.ea.path = "ammonite.jpg";	//test init
+	data->texture.we.path = "trilobite.jpg";	//test init
 	return (data);
 }
 
@@ -56,6 +60,9 @@ void	free_data(t_data *data)
 	mlx_destroy_window(data->mlx, data->win);
 	mlx_destroy_image(data->mlx, data->img);
 	mlx_destroy_image(data->mlx, data->texture.no.img);
+	mlx_destroy_image(data->mlx, data->texture.so.img);
+	mlx_destroy_image(data->mlx, data->texture.ea.img);
+	mlx_destroy_image(data->mlx, data->texture.we.img);
 	mlx_destroy_context(data->mlx);
 	for (int i = 0; i < MAPHEIGHT; i++)
 		free(data->map.map[i]);
@@ -78,6 +85,9 @@ void	mlx_setup(t_data *data)
 	data->win = mlx_new_window(data->mlx, &info);
 	data->img = mlx_new_image(data->mlx, SWIDTH, SHEIGHT);
 	data->texture.no.img = mlx_new_image_from_file(data->mlx, data->texture.no.path, &data->texture.no.x, &data->texture.no.y);
+	data->texture.so.img = mlx_new_image_from_file(data->mlx, data->texture.so.path, &data->texture.so.x, &data->texture.so.y);
+	data->texture.ea.img = mlx_new_image_from_file(data->mlx, data->texture.ea.path, &data->texture.ea.x, &data->texture.ea.y);
+	data->texture.we.img = mlx_new_image_from_file(data->mlx, data->texture.we.path, &data->texture.we.x, &data->texture.we.y);
 	mlx_set_fps_goal(data->mlx, FPS_GOAL);
 }
 

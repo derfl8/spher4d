@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:26:38 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 20:06:06 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:19:20 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,11 @@
 # include "spher4d.h"
 # include "vector.h"
 
-# define SIDE_NS 0
-# define SIDE_EW 1
+//macros
+# define SIDE_N 0
+# define SIDE_S 1
+# define SIDE_E 2
+# define SIDE_W 3
 
 struct s_data;
 struct s_map;
