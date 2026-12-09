@@ -26,5 +26,6 @@ void	read_file(t_data *data, char *path);
 int		check_texture_format(char *path);
 void	parse_texture(t_data *data, char **dst, char *str);
 void	parse_color(t_data *data, mlx_color *dst, char *str);
+void	parse_line(t_data *data, char *line);
 
 #endif
