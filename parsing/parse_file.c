@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:33 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/09 20:36:23 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,5 +103,26 @@ void	parse_line(t_data *data, char *line)
 	else if (!ft_strncmp(line, "C ", 3))
 		parse_color(data, &data->texture.sky, line + 2);
 	else
-		err_exit(data, "idk wtf is this shit bro learn how to do a .cub plz ");
+		err_exit(data, "Unknown or missing element");
+}
+
+int parse_data(t_data *data)
+{
+	int i;
+	int line_index;
+
+	i = 0;
+	line_index = 0;
+	while (i < 6)
+	{
+		if (!data->lines[line_index])
+			err_exit(data, "Missing data");
+		else if (!is_empty_line(data->lines[line_index]))
+		{
+			parse_line(data, data->lines[line_index]);
+			i++;
+		}
+		line_index++;
+	}
+	return (line_index);
 }
