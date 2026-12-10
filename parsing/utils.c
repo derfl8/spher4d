@@ -26,12 +26,7 @@ void	free_tab(char **tab)
 
 void	err_exit(t_data *data, char *err_msg)
 {
-	free(data->texture.ea.path);
-	free(data->texture.we.path);
-	free(data->texture.so.path);
-	free(data->texture.no.path);
-	free_tab(data->map.map);
-	free_tab(data->lines);
+	cleanup(data);
 	write(2, "Error\n", 6);
 	write(2, err_msg, ft_strlen(err_msg));
 	write(2, "\n", 1);

@@ -22,7 +22,7 @@
 # include "vector.h"
 # include <SDL2/SDL_scancode.h>
 # include <fcntl.h>
-# include <limits.h>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# include <limits.h>
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -101,6 +101,7 @@ typedef struct s_data
 }					t_data;
 
 // main.c
+void				cleanup(t_data *data);
 
 // utils.c
 void				free_tab(char **tab);

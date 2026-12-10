@@ -28,6 +28,8 @@ void	debug(t_data *data)
 	int i = 0;
 	while (data->map.map[i])
 		printf("[%s]\n", data->map.map[i++]);
+	printf("player: %c at (%.1f, %.1f)\n", data->player.spawn_dir,
+		data->player.coords->x, data->player.coords->y);
 }
 
 void	cleanup(t_data *data)
@@ -36,6 +38,7 @@ void	cleanup(t_data *data)
 	free(data->texture.so.path);
 	free(data->texture.we.path);
 	free(data->texture.ea.path);
+	free(data->player.coords);
 	free_tab(data->lines);
 	free_tab(data->map.map);
 }
