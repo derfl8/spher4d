@@ -6,12 +6,35 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/09 21:47:08 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:19:11 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SPHER4D_H
 # define SPHER4D_H
+
+// macros
+
+# define SWIDTH 1280
+# define SHEIGHT 960
+
+//# define SWIDTH 640
+//# define SHEIGHT 480
+
+# define MAPWIDTH 100
+# define MAPHEIGHT 100
+
+//DO NOT SET TO ANYTHING HIGER THAN 40
+//unless you're not epileptic
+# define FPS_GOAL 40
+
+# define ROT_SPEED 0.09
+# define MOV_SPEED 0.15
+
+# define RED 0xFF0000FF
+# define GREEN 0x00FF00FF
+# define BLUE 0x0000FFFF
+# define BLACK 0x00000000
 
 // libs
 
@@ -29,29 +52,6 @@
 # include "vector.h"
 # include "rendering.h"
 # include "hooks.h"
-
-// macros
-
-# define SWIDTH 1280
-# define SHEIGHT 960
-
-//# define SWIDTH 640
-//# define SHEIGHT 480
-
-# define MAPWIDTH 10
-# define MAPHEIGHT 10
-
-//DO NOT SET TO ANYTHING HIGER THAN 40
-//unless you're not epileptic
-# define FPS_GOAL 40
-
-# define ROT_SPEED 0.09
-# define MOV_SPEED 0.15
-
-# define RED 0xFF0000FF
-# define GREEN 0x00FF00FF
-# define BLUE 0x0000FFFF
-# define BLACK 0x00000000
 
 
 // structs

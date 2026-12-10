@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/09 22:18:40 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:22:53 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,73 +32,70 @@ static mlx_color	get_pixel(t_data *data, int tex_x, double tex_pos)
 	return (color);
 }
 
-static void	draw_to_buffer(t_data *data, int tex_x, double line_height, double step, mlx_color *color)
+static void	draw_to_buffer(t_data *data, int tex_x, double step, t_render_data *render)
 {
 	int			pix_start;
 	int			pix_end;
-	int			i;
 	double		tex_pos;
+	static int	i = 0;
 	
-	pix_start = (line_height * -1) / 2 + SHEIGHT / 2;
+	pix_start = (render->line_height * -1) / 2 + SHEIGHT / 2;
 	if (pix_start < 0)
 		pix_start = 0;
-	tex_pos = (pix_start - SHEIGHT / 2 + line_height / 2) * step;
-	pix_end = line_height / 2 + SHEIGHT / 2;
+	tex_pos = (pix_start - SHEIGHT / 2 + render->line_height / 2) * step;
+	pix_end = render->line_height / 2 + SHEIGHT / 2;
 	if (pix_end >= SHEIGHT)
 		pix_end = SHEIGHT;
 	i = 0;
 	while (i < pix_start)
 	{
-		color[i] = data->texture.sky;
+		render->color[i] = data->texture.sky;
 		i++;
 	}
 	while (i < pix_end)
 	{
-		color[i] = get_pixel(data, tex_x, tex_pos);
+		render->color[i] = get_pixel(data, tex_x, tex_pos);
 		if (data->side_hit == SIDE_E || data->side_hit == SIDE_W)
 		{
-			color[i].r = color[i].r / 2;
-			color[i].g = color[i].g / 2;
-			color[i].b = color[i].b / 2;
+			render->color[i].r = render->color[i].r / 2;
+			render->color[i].g = render->color[i].g / 2;
+			render->color[i].b = render->color[i].b / 2;
 		}
 		tex_pos += step;
 		i++;
 	}
 	while (i < SHEIGHT)
 	{
-		color[i] = data->texture.floor;
+		render->color[i] = data->texture.floor;
 		i++;
 	}
 }
 
-static void draw_from_texture(t_data *data, int scr_x, int tex_x, int line_height)
+static void draw_from_texture(t_data *data, int tex_x, t_render_data *render)
 {
 	double		step;
-	mlx_color	color[SHEIGHT];
 
 	if (data->side_hit == SIDE_N)
-		step = 1.0 * data->texture.no.y / line_height;
+		step = 1.0 * data->texture.no.y / render->line_height;
 	else if (data->side_hit == SIDE_S)
-		step = 1.0 * data->texture.so.y / line_height;
+		step = 1.0 * data->texture.so.y / render->line_height;
 	else if (data->side_hit == SIDE_E)
-		step = 1.0 * data->texture.ea.y / line_height;
+		step = 1.0 * data->texture.ea.y / render->line_height;
 	else
-		step = 1.0 * data->texture.we.y / line_height;
-	draw_to_buffer(data, tex_x, line_height, step, &color[0]);
-	mlx_set_image_region(data->mlx, data->img, scr_x, 0, 1, SHEIGHT, &color[0]);
+		step = 1.0 * data->texture.we.y / render->line_height;
+	draw_to_buffer(data, tex_x, step, render);
 }
 
-static void	draw_column(t_data *data, double wall_dist, int x, t_vec ray_dir)
+static void	draw_column(t_data *data, t_render_data *render)
 {
-	int		line_height;
 	double	wall_x;
 	int		tex_x;
 
-	line_height = (int)(SHEIGHT / wall_dist);
+	render->line_height = (int)(SHEIGHT / render->wall_dist);
 	if (data->side_hit == SIDE_N || data->side_hit == SIDE_S)
-		wall_x = data->player.coords->y + wall_dist * ray_dir.y;
+		wall_x = data->player.coords->y + render->wall_dist * render->ray_dir.y;
 	else
-		wall_x = data->player.coords->x + wall_dist * ray_dir.x;
+		wall_x = data->player.coords->x + render->wall_dist * render->ray_dir.x;
 	wall_x -= (int) wall_x;
 	if (data->side_hit == SIDE_N)
 		tex_x = (int)(wall_x * (float)data->texture.no.x);
@@ -116,30 +113,28 @@ static void	draw_column(t_data *data, double wall_dist, int x, t_vec ray_dir)
 		tex_x = data->texture.ea.x - tex_x - 1;
 	else if (data->side_hit == SIDE_W)
 		tex_x = data->texture.we.x - tex_x - 1;
-	draw_from_texture(data, x, tex_x, line_height);
+	draw_from_texture(data, tex_x, render);
 }
 
 static void	ray_loop(t_data *data)
 {
-	int			x;
-	double		camera_x;
-	double		wall_dist;
-	t_vec		ray_dir;
-	t_vec		res;
+	int				x;
+	double			camera_x;
+	t_vec			res;
+	t_render_data	render;
 
 	x = 0;
-	//draw_floor(data);
-	//draw_sky(data);
 	while (x < SWIDTH)
 	{
 		camera_x = (2 * x / (double)SWIDTH) - 1;
 		res = vec_mult(*data->player.plane, camera_x);
-		ray_dir = vec_add(res, *data->player.dir);
-		wall_dist = dda_start(data, ray_dir);
-		if (wall_dist < 0.0001)
-			wall_dist = 0.0001;
-		draw_column(data, wall_dist, x, ray_dir);
+		render.ray_dir = vec_add(res, *data->player.dir);
+		render.wall_dist = dda_start(data, render.ray_dir);
+		if (render.wall_dist < 0.0001)
+			render.wall_dist = 0.0001;
+		draw_column(data, &render);
 		x++;
+		mlx_set_image_region(data->mlx, data->img, x, 0, 1, SHEIGHT, render.color);
 	}
 }
 

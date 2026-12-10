@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:26:38 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/09 21:19:20 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:22:32 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,14 @@ typedef struct s_dda_data
 	t_intmap		step;
 	t_vec			side_dist;
 }					t_dda_data;
+
+typedef struct s_render_data
+{
+	double		wall_dist;
+	t_vec		ray_dir;
+	mlx_color	color[SHEIGHT];
+	int			line_height;
+}				t_render_data;
 
 void		raycasting(void *arg);
 //perform dda
