@@ -30,5 +30,6 @@ void	copy_paste_map(t_data *data);
 
 // parsing/map_agregator.c
 void	map_char_check(t_data *data);
+void	check_closed(t_data *data);
 
 #endif

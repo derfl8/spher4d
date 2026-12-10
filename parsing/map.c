@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 21:28:31 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/10 19:11:09 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/10 22:54:28 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static char	*copy_paste_line(char *s, int width)
 
 void	copy_paste_map(t_data *data)
 {
-	int i;
+	int	i;
 
 	data->map.map = ft_calloc(data->map.height + 1, sizeof(char *));
 	if (!data->map.map)
@@ -77,7 +77,7 @@ void	copy_paste_map(t_data *data)
 	while (i < data->map.height)
 	{
 		data->map.map[i] = copy_paste_line(data->lines[data->map.start + i],
-											data->map.width);
+			data->map.width);
 		if (!data->map.map[i])
 			err_exit(data, "Malloc failed");
 		i++;

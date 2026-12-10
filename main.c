@@ -13,7 +13,7 @@
 #include "header/parsing.h"
 #include "header/spher4d.h"
 
-void	debug(t_data *data)
+static void	debug(t_data *data)
 {
 	printf("NO: [%s]\n", data->texture.no.path);
 	printf("SO: [%s]\n", data->texture.so.path);

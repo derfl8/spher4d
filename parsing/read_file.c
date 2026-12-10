@@ -84,7 +84,7 @@ static void	read_file(t_data *data, char *path)
 
 void	parsing(t_data *data, int ac, char **av)
 {
-	int i;
+	int	i;
 
 	if (check_filename(ac, av))
 		err_exit(data, "Usage: ./cub3D <map.cub>");
@@ -96,4 +96,5 @@ void	parsing(t_data *data, int ac, char **av)
 	map_width(data);
 	copy_paste_map(data);
 	map_char_check(data);
+	check_closed(data);
 }
