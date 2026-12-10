@@ -12,7 +12,7 @@
 
 #include "../header/parsing.h"
 
-int	check_filename(int ac, char **av)
+static int	check_filename(int ac, char **av)
 {
 	if (ac != 2)
 		return (1);
@@ -23,7 +23,7 @@ int	check_filename(int ac, char **av)
 	return (0);
 }
 
-int	count_lines(char *path)
+static int	count_lines(char *path)
 {
 	int		fd;
 	int		i;
@@ -45,7 +45,7 @@ int	count_lines(char *path)
 	return (i);
 }
 
-void	fill_lines(t_data *data, char *path, int n)
+static void	fill_lines(t_data *data, char *path, int n)
 {
 	int		fd;
 	int		i;
@@ -67,7 +67,7 @@ void	fill_lines(t_data *data, char *path, int n)
 	close(fd);
 }
 
-void	read_file(t_data *data, char *path)
+static void	read_file(t_data *data, char *path)
 {
 	int	n;
 
@@ -95,4 +95,5 @@ void	parsing(t_data *data, int ac, char **av)
 	map_height(data, i);
 	map_width(data);
 	copy_paste_map(data);
+	map_char_check(data);
 }

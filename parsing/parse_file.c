@@ -6,13 +6,13 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:15:17 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/09 22:13:35 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/10 19:11:06 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/parsing.h"
 
-int	check_texture_format(char *path)
+static int	check_texture_format(char *path)
 {
 	char	*tmp;
 	int		i;
@@ -30,7 +30,7 @@ int	check_texture_format(char *path)
 	return (0);
 }
 
-void	parse_texture(t_data *data, char **dst, char *str)
+static void	parse_texture(t_data *data, char **dst, char *str)
 {
 	char	*path;
 	int		fd;
@@ -58,7 +58,7 @@ void	parse_texture(t_data *data, char **dst, char *str)
 	*dst = path;
 }
 
-void	parse_color(t_data *data, mlx_color *dst, char *str)
+static void	parse_color(t_data *data, mlx_color *dst, char *str)
 {
 	char	**color;
 
@@ -87,7 +87,7 @@ void	parse_color(t_data *data, mlx_color *dst, char *str)
 	free_tab(color);
 }
 
-void	parse_line(t_data *data, char *line)
+static void	parse_line(t_data *data, char *line)
 {
 	if (!ft_strncmp(line, "NO ", 3))
 		parse_texture(data, &data->texture.no.path, line + 3);
@@ -107,8 +107,8 @@ void	parse_line(t_data *data, char *line)
 
 int	parse_data(t_data *data)
 {
-	int i;
-	int line_index;
+	int	i;
+	int	line_index;
 
 	i = 0;
 	line_index = 0;
