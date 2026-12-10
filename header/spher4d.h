@@ -101,7 +101,6 @@ typedef struct s_data
 }					t_data;
 
 // main.c
-void				init_data(t_data *data);
 
 // utils.c
 void				free_tab(char **tab);

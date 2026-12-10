@@ -13,11 +13,6 @@
 #include "header/parsing.h"
 #include "header/spher4d.h"
 
-void	init_data(t_data *data)
-{
-	ft_bzero(data, sizeof(t_data));
-}
-
 void	debug(t_data *data)
 {
 	printf("NO: [%s]\n", data->texture.no.path);
@@ -26,9 +21,12 @@ void	debug(t_data *data)
 	printf("EA: [%s]\n", data->texture.ea.path);
 	printf("F: %08x\n", data->texture.floor.rgba);
 	printf("C: %08x\n", data->texture.sky.rgba);
+	printf("map start: %d -> [%s]\n", data->map.start,
+		data->lines[data->map.start]);
+	printf("map height: %d\n", data->map.height);
 }
 
-void	cleanup(t_data * data)
+void	cleanup(t_data *data)
 {
 	free(data->texture.no.path);
 	free(data->texture.so.path);
@@ -42,7 +40,7 @@ int	main(int ac, char **av)
 {
 	t_data	data;
 
-	init_data(&data);
+	ft_bzero(&data, sizeof(t_data));
 	parsing(&data, ac, av);
 	debug(&data);
 	cleanup(&data);

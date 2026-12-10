@@ -33,7 +33,8 @@ int     parse_data(t_data *data);
 
 // parsing/map.c
 int     line_map_start(t_data *data, int i);
-void     map_height(t_data *data, int i);
+void    map_height(t_data *data, int i);
+void    map_width(t_data *data);
 
 
 #endif
