@@ -93,4 +93,6 @@ void	parsing(t_data *data, int ac, char **av)
 	i = line_map_start(data, i);
 	data->map.start = i;
 	map_height(data, i);
+	map_width(data);
+	copy_paste_map(data);
 }

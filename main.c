@@ -24,6 +24,10 @@ void	debug(t_data *data)
 	printf("map start: %d -> [%s]\n", data->map.start,
 		data->lines[data->map.start]);
 	printf("map height: %d\n", data->map.height);
+	printf("map width: %d\n", data->map.width);
+	int i = 0;
+	while (data->map.map[i])
+		printf("[%s]\n", data->map.map[i++]);
 }
 
 void	cleanup(t_data *data)

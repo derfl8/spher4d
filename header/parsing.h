@@ -35,6 +35,7 @@ int     parse_data(t_data *data);
 int     line_map_start(t_data *data, int i);
 void    map_height(t_data *data, int i);
 void    map_width(t_data *data);
+void    copy_paste_map(t_data *data);
 
 
 #endif
