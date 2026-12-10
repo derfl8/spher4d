@@ -16,6 +16,7 @@ main.c						\
 parsing/utils.c				\
 parsing/read_file.c			\
 parsing/parse_file.c		\
+parsing/map.c				\
 vector/vector_math.c		\
 vector/vector_math2.c		\
 vector/vector_len.c			\

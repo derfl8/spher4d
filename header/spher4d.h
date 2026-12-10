@@ -74,6 +74,8 @@ typedef struct s_map
 	char			**map;
 	int				width;
 	int				height;
+	int				start;
+
 }					t_map;
 
 typedef struct s_player

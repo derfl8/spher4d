@@ -81,3 +81,16 @@ void	read_file(t_data *data, char *path)
 		err_exit(data, "Malloc failed");
 	fill_lines(data, path, n);
 }
+
+void	parsing(t_data *data, int ac, char **av)
+{
+	int i;
+
+	if (check_filename(ac, av))
+		err_exit(data, "Usage: ./cub3D <map.cub>");
+	read_file(data, av[1]);
+	i = parse_data(data);
+	i = line_map_start(data, i);
+	data->map.start = i;
+	map_height(data, i);
+}

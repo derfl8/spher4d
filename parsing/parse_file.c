@@ -105,7 +105,7 @@ void	parse_line(t_data *data, char *line)
 		err_exit(data, "Unknown or missing element");
 }
 
-int parse_data(t_data *data)
+int	parse_data(t_data *data)
 {
 	int i;
 	int line_index;
