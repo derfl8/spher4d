@@ -1,46 +1,63 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                          :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abegou <abegou@student.42.fr>             +#+  +:+       +#+        */
+/*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 19:40:00 by abegou           #+#    #+#             */
-/*   Updated: 2026/11/26 19:40:00 by abegou          ###   ########.fr       */
+/*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
+/*   Updated: 2026/12/11 19:59:09 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/parsing.h"
 #include "header/spher4d.h"
+#include "header/parsing.h"
 
-static void	debug(t_data *data)
+void    cleanup(t_data *data)
 {
-	printf("NO: [%s]\n", data->texture.no.path);
-	printf("SO: [%s]\n", data->texture.so.path);
-	printf("WE: [%s]\n", data->texture.we.path);
-	printf("EA: [%s]\n", data->texture.ea.path);
-	printf("F: %08x\n", data->texture.floor.rgba);
-	printf("C: %08x\n", data->texture.sky.rgba);
-	printf("map start: %d -> [%s]\n", data->map.start,
-		data->lines[data->map.start]);
-	printf("map height: %d\n", data->map.height);
-	printf("map width: %d\n", data->map.width);
-	int i = 0;
-	while (data->map.map[i])
-		printf("[%s]\n", data->map.map[i++]);
-	printf("player: %c at (%.1f, %.1f)\n", data->player.spawn_dir,
-		data->player.coords->x, data->player.coords->y);
+	if (data->mlx)
+	{
+		if (data->win)
+			mlx_destroy_window(data->mlx, data->win);
+		if (data->img)
+			mlx_destroy_image(data->mlx, data->img);
+		if (data->texture.no.img)
+			mlx_destroy_image(data->mlx, data->texture.no.img);
+		if (data->texture.so.img)
+			mlx_destroy_image(data->mlx, data->texture.so.img);
+		if (data->texture.ea.img)
+			mlx_destroy_image(data->mlx, data->texture.ea.img);
+		if (data->texture.we.img)
+			mlx_destroy_image(data->mlx, data->texture.we.img);
+		mlx_destroy_context(data->mlx);
+	}
+    free(data->texture.no.path);
+    free(data->texture.so.path);
+    free(data->texture.we.path);
+    free(data->texture.ea.path);
+    free(data->player.coords);
+	free(data->player.dir);
+	free(data->player.plane);
+    free_tab(data->lines);
+    free_tab(data->map.map);
 }
 
-void	cleanup(t_data *data)
+void	mlx_setup(t_data *data)
 {
-	free(data->texture.no.path);
-	free(data->texture.so.path);
-	free(data->texture.we.path);
-	free(data->texture.ea.path);
-	free(data->player.coords);
-	free_tab(data->lines);
-	free_tab(data->map.map);
+	data->mlx = mlx_init();
+	mlx_window_create_info	info;
+	info = (mlx_window_create_info){
+		.title = "spher4d",
+		.width = SWIDTH,
+		.height = SHEIGHT,
+	};
+	data->win = mlx_new_window(data->mlx, &info);
+	data->img = mlx_new_image(data->mlx, SWIDTH, SHEIGHT);
+	data->texture.no.img = mlx_new_image_from_file(data->mlx, data->texture.no.path, &data->texture.no.x, &data->texture.no.y);
+	data->texture.so.img = mlx_new_image_from_file(data->mlx, data->texture.so.path, &data->texture.so.x, &data->texture.so.y);
+	data->texture.ea.img = mlx_new_image_from_file(data->mlx, data->texture.ea.path, &data->texture.ea.x, &data->texture.ea.y);
+	data->texture.we.img = mlx_new_image_from_file(data->mlx, data->texture.we.path, &data->texture.we.x, &data->texture.we.y);
+	mlx_set_fps_goal(data->mlx, FPS_GOAL);
 }
 
 int	main(int ac, char **av)
@@ -49,7 +66,15 @@ int	main(int ac, char **av)
 
 	ft_bzero(&data, sizeof(t_data));
 	parsing(&data, ac, av);
-	debug(&data);
+	// set_direction(&data);
+	data.player.dir = vec_init(-1, 0);
+	data.player.plane = vec_init(0, 0.66);
+	mlx_setup(&data);
+	mlx_add_loop_hook(data.mlx, raycasting, &data);
+	mlx_on_event(data.mlx, data.win, MLX_KEYDOWN, key_down_hook, &data);
+	mlx_on_event(data.mlx, data.win, MLX_KEYUP, key_up_hook, &data);
+	mlx_on_event(data.mlx, data.win, MLX_WINDOW_EVENT, window_hook, &data);
+	mlx_loop(data.mlx);
 	cleanup(&data);
 	return (0);
 }

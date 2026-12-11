@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:26:38 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/10 20:04:56 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/11 19:41:18 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,11 @@
 # include "vector.h"
 # include <stdbool.h>
 
-# define SIDE_NS 0
-# define SIDE_EW 1
+//macros
+# define SIDE_N 0
+# define SIDE_S 1
+# define SIDE_E 2
+# define SIDE_W 3
 
 struct s_data;
 struct s_map;
@@ -35,7 +38,15 @@ typedef struct s_dda_data
 	t_vec		side_dist;
 }				t_dda_data;
 
-void			raycasting(void *arg);
+typedef struct s_render_data
+{
+	double		wall_dist;
+	t_vec		ray_dir;
+	mlx_color	color[SHEIGHT];
+	int			line_height;
+}				t_render_data;
+
+void		raycasting(void *arg);
 //perform dda
 double			dda_start(struct s_data *data, t_vec ray_dir);
 void			hook_handler(struct s_data *data);

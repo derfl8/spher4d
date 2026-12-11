@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:43:03 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/01 20:10:35 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:41:16 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,22 @@ t_dda_data	dda_init(t_intmap map, t_vec delta, t_vec ray_dir, t_vec p_coords)
 	return (data);
 }
 
+void	set_side_hit(t_data *data, t_dda_data *dda, bool is_ns)
+{
+	if (is_ns)
+	{
+		data->side_hit = SIDE_N;
+		if (dda->step.x < 0)
+			data->side_hit = SIDE_S;
+	}
+	else
+	{
+		data->side_hit = SIDE_E;
+		if (dda->step.y < 0)
+			data->side_hit = SIDE_W;
+	}
+}
+
 double	dda_algo(t_dda_data dda, t_vec delta_dist, t_intmap imap, t_data *data)
 {
 	bool	is_hit;
@@ -50,18 +66,18 @@ double	dda_algo(t_dda_data dda, t_vec delta_dist, t_intmap imap, t_data *data)
 		{
 			dda.side_dist.x += delta_dist.x;
 			imap.x += dda.step.x;
-			data->side_hit = SIDE_NS;
+			set_side_hit(data, &dda, true);
 		}
 		else
 		{
 			dda.side_dist.y += delta_dist.y;
 			imap.y += dda.step.y;
-			data->side_hit = SIDE_EW;
+			set_side_hit(data, &dda, false);
 		}
 		if (data->map.map[imap.x][imap.y] == '1')
 			is_hit = true;
 	}
-	if (data->side_hit == SIDE_NS)
+	if (data->side_hit == SIDE_N || data->side_hit == SIDE_S)
 		return (dda.side_dist.x - delta_dist.x);
 	return (dda.side_dist.y - delta_dist.y);
 }

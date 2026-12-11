@@ -6,27 +6,12 @@
 /*   By: abegou <abegou@student.42.fr>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/07 17:09:39 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/11 19:05:48 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SPHER4D_H
 # define SPHER4D_H
-
-// libs
-
-# include "../libft/libft.h"
-# include "../macroLibX/includes/mlx.h"
-# include "hooks.h"
-# include "rendering.h"
-# include "vector.h"
-# include <SDL2/SDL_scancode.h>
-# include <fcntl.h>
-# include <limits.h>
-# include <math.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
 
 // macros
 
@@ -36,18 +21,38 @@
 //# define SWIDTH 640
 //# define SHEIGHT 480
 
-# define MAPWIDTH 10
-# define MAPHEIGHT 10
+# define MAPWIDTH 100
+# define MAPHEIGHT 100
 
+//DO NOT SET TO ANYTHING HIGER THAN 40
+//unless you're not epileptic
 # define FPS_GOAL 40
 
 # define ROT_SPEED 0.09
-# define MOV_SPEED 0.15
+# define MOV_SPEED 0.25
 
 # define RED 0xFF0000FF
 # define GREEN 0x00FF00FF
 # define BLUE 0x0000FFFF
 # define BLACK 0x00000000
+
+// libs
+
+# include "../macroLibX/includes/mlx.h"
+# include "../macroLibX/includes/mlx_extended.h"
+# include "../macroLibX/includes/mlx_keycodes.h"
+# include "../libft/libft.h"
+# include <fcntl.h>
+# include <limits.h>
+# include <math.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+# include "vector.h"
+# include "rendering.h"
+# include "hooks.h"
+
 
 // structs
 
@@ -95,7 +100,7 @@ typedef struct s_data
 	mlx_context		mlx;
 	mlx_window		win;
 	mlx_image		img;
-	bool			key_table[SDL_NUM_SCANCODES];
+	bool			key_table[MLX_KEY_RGUI];
 	int				buttons_pressed;
 	int				side_hit;
 }					t_data;
