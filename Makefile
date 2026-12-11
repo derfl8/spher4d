@@ -1,6 +1,6 @@
 NAME		= cub3D
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g -O3
+CFLAGS		= -Wall -Wextra -Werror -g -Ofast
 
 MLX			= macroLibX
 MLX_LIB		= $(MLX)/libmlx.so
