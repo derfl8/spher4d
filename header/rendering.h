@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:26:38 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/11 19:41:18 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:23:02 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # define SIDE_E 2
 # define SIDE_W 3
 
-struct s_data;
-struct s_map;
+struct	s_data;
+struct	s_map;
 
 typedef struct s_intmap
 {
@@ -46,7 +46,7 @@ typedef struct s_render_data
 	int			line_height;
 }				t_render_data;
 
-void		raycasting(void *arg);
+void			raycasting(void *arg);
 //perform dda
 double			dda_start(struct s_data *data, t_vec ray_dir);
 void			hook_handler(struct s_data *data);

@@ -38,21 +38,19 @@
 
 // libs
 
+# include "../libft/libft.h"
 # include "../macroLibX/includes/mlx.h"
 # include "../macroLibX/includes/mlx_extended.h"
 # include "../macroLibX/includes/mlx_keycodes.h"
-# include "../libft/libft.h"
+# include "hooks.h"
+# include "rendering.h"
+# include "vector.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-
-# include "vector.h"
-# include "rendering.h"
-# include "hooks.h"
-
 
 // structs
 

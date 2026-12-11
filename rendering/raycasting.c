@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/10 17:22:53 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:35:41 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,27 +18,29 @@ static mlx_color	get_pixel(t_data *data, int tex_x, double tex_pos)
 
 	color.rgba = GREEN;
 	if (data->side_hit == SIDE_N)
-		color = mlx_get_image_pixel(data->mlx, data->texture.no.img,
-				tex_x, (int)tex_pos);
+		color = mlx_get_image_pixel(data->mlx, data->texture.no.img, tex_x,
+				(int)tex_pos);
 	else if (data->side_hit == SIDE_S)
-		color = mlx_get_image_pixel(data->mlx, data->texture.so.img,
-				tex_x, (int)tex_pos);
+		color = mlx_get_image_pixel(data->mlx, data->texture.so.img, tex_x,
+				(int)tex_pos);
 	else if (data->side_hit == SIDE_E)
-		color = mlx_get_image_pixel(data->mlx, data->texture.ea.img,
-				tex_x, (int)tex_pos);
+		color = mlx_get_image_pixel(data->mlx, data->texture.ea.img, tex_x,
+				(int)tex_pos);
 	else if (data->side_hit == SIDE_W)
-		color = mlx_get_image_pixel(data->mlx, data->texture.we.img,
-				tex_x, (int)tex_pos);
+		color = mlx_get_image_pixel(data->mlx, data->texture.we.img, tex_x,
+				(int)tex_pos);
 	return (color);
 }
 
-static void	draw_to_buffer(t_data *data, int tex_x, double step, t_render_data *render)
+static void	draw_to_buffer(t_data *data, int tex_x, double step,
+		t_render_data *render)
 {
 	int			pix_start;
 	int			pix_end;
 	double		tex_pos;
-	static int	i = 0;
-	
+	static int	i;
+
+	i = 0;
 	pix_start = (render->line_height * -1) / 2 + SHEIGHT / 2;
 	if (pix_start < 0)
 		pix_start = 0;
@@ -71,9 +73,9 @@ static void	draw_to_buffer(t_data *data, int tex_x, double step, t_render_data *
 	}
 }
 
-static void draw_from_texture(t_data *data, int tex_x, t_render_data *render)
+static void	draw_from_texture(t_data *data, int tex_x, t_render_data *render)
 {
-	double		step;
+	double	step;
 
 	if (data->side_hit == SIDE_N)
 		step = 1.0 * data->texture.no.y / render->line_height;
@@ -96,7 +98,7 @@ static void	draw_column(t_data *data, t_render_data *render)
 		wall_x = data->player.coords->y + render->wall_dist * render->ray_dir.y;
 	else
 		wall_x = data->player.coords->x + render->wall_dist * render->ray_dir.x;
-	wall_x -= (int) wall_x;
+	wall_x -= (int)wall_x;
 	if (data->side_hit == SIDE_N)
 		tex_x = (int)(wall_x * (float)data->texture.no.x);
 	else if (data->side_hit == SIDE_S)
@@ -134,7 +136,8 @@ static void	ray_loop(t_data *data)
 			render.wall_dist = 0.0001;
 		draw_column(data, &render);
 		x++;
-		mlx_set_image_region(data->mlx, data->img, x, 0, 1, SHEIGHT, render.color);
+		mlx_set_image_region(data->mlx, data->img, x, 0, 1, SHEIGHT,
+			render.color);
 	}
 }
 

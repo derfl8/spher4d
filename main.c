@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/spher4d.h"
 #include "header/parsing.h"
+#include "header/spher4d.h"
 
-void    cleanup(t_data *data)
+void	cleanup(t_data *data)
 {
 	if (data->mlx)
 	{
@@ -31,21 +31,22 @@ void    cleanup(t_data *data)
 			mlx_destroy_image(data->mlx, data->texture.we.img);
 		mlx_destroy_context(data->mlx);
 	}
-    free(data->texture.no.path);
-    free(data->texture.so.path);
-    free(data->texture.we.path);
-    free(data->texture.ea.path);
-    free(data->player.coords);
+	free(data->texture.no.path);
+	free(data->texture.so.path);
+	free(data->texture.we.path);
+	free(data->texture.ea.path);
+	free(data->player.coords);
 	free(data->player.dir);
 	free(data->player.plane);
-    free_tab(data->lines);
-    free_tab(data->map.map);
+	free_tab(data->lines);
+	free_tab(data->map.map);
 }
 
 void	mlx_setup(t_data *data)
 {
-	data->mlx = mlx_init();
 	mlx_window_create_info	info;
+
+	data->mlx = mlx_init();
 	info = (mlx_window_create_info){
 		.title = "spher4d",
 		.width = SWIDTH,
@@ -53,10 +54,14 @@ void	mlx_setup(t_data *data)
 	};
 	data->win = mlx_new_window(data->mlx, &info);
 	data->img = mlx_new_image(data->mlx, SWIDTH, SHEIGHT);
-	data->texture.no.img = mlx_new_image_from_file(data->mlx, data->texture.no.path, &data->texture.no.x, &data->texture.no.y);
-	data->texture.so.img = mlx_new_image_from_file(data->mlx, data->texture.so.path, &data->texture.so.x, &data->texture.so.y);
-	data->texture.ea.img = mlx_new_image_from_file(data->mlx, data->texture.ea.path, &data->texture.ea.x, &data->texture.ea.y);
-	data->texture.we.img = mlx_new_image_from_file(data->mlx, data->texture.we.path, &data->texture.we.x, &data->texture.we.y);
+	data->texture.no.img = mlx_new_image_from_file(data->mlx,
+			data->texture.no.path, &data->texture.no.x, &data->texture.no.y);
+	data->texture.so.img = mlx_new_image_from_file(data->mlx,
+			data->texture.so.path, &data->texture.so.x, &data->texture.so.y);
+	data->texture.ea.img = mlx_new_image_from_file(data->mlx,
+			data->texture.ea.path, &data->texture.ea.x, &data->texture.ea.y);
+	data->texture.we.img = mlx_new_image_from_file(data->mlx,
+			data->texture.we.path, &data->texture.we.x, &data->texture.we.y);
 	mlx_set_fps_goal(data->mlx, FPS_GOAL);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:41:58 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/02 20:28:19 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:22:46 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "spher4d.h"
 
-struct s_data;
+struct	s_data;
 
 typedef enum e_direction
 {
