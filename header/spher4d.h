@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/10 21:19:11 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/11 19:05:48 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # define FPS_GOAL 40
 
 # define ROT_SPEED 0.09
-# define MOV_SPEED 0.15
+# define MOV_SPEED 0.25
 
 # define RED 0xFF0000FF
 # define GREEN 0x00FF00FF
