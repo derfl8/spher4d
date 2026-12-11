@@ -1,4 +1,4 @@
-NO ./textures/north.jpg
+NO ./textures/alab.jpg
 SO ./textures/south.jpg
 WE ./textures/west.jpg
 EA ./textures/east.jpg

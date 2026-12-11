@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/11 19:59:09 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:45:55 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void	mlx_setup(t_data *data)
 		.width = SWIDTH,
 		.height = SHEIGHT,
 	};
+
 	data->win = mlx_new_window(data->mlx, &info);
 	data->img = mlx_new_image(data->mlx, SWIDTH, SHEIGHT);
 	data->texture.no.img = mlx_new_image_from_file(data->mlx,
@@ -62,6 +63,8 @@ void	mlx_setup(t_data *data)
 			data->texture.ea.path, &data->texture.ea.x, &data->texture.ea.y);
 	data->texture.we.img = mlx_new_image_from_file(data->mlx,
 			data->texture.we.path, &data->texture.we.x, &data->texture.we.y);
+	if (!data->texture.no.img || !data->texture.so.img || !data->texture.we.img || !data->texture.ea.img)
+		err_exit(data, "Invalid Texture");
 	mlx_set_fps_goal(data->mlx, FPS_GOAL);
 }
 
