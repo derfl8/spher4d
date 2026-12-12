@@ -28,8 +28,8 @@
 //unless you're not epileptic
 # define FPS_GOAL 40
 
-# define ROT_SPEED 0.09
-# define MOV_SPEED 0.25
+# define ROT_SPEED 0.15
+# define MOV_SPEED 0.05
 
 # define RED 0xFF0000FF
 # define GREEN 0x00FF00FF

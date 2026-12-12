@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/11 22:04:15 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/12 20:19:22 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ void	set_direction(t_data *data)
 	else if (data->player.spawn_dir == 'W')
 		dy = -1;
 	data->player.dir = vec_init(dx, dy);
-	data->player.plane = vec_init(dy * 0.5, -dx * 0.5);
+	data->player.plane = vec_init(dy, -dx * 0.66);
 	if (!data->player.dir || !data->player.plane)
 		err_exit(data, "Malloc failed");
 }

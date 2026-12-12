@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/09 21:03:05 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:39:56 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,9 +101,9 @@ void	hook_handler(t_data *data)
 		printf("bye!\n");
 		mlx_loop_end(data->mlx);
 	}
-	else if (data->key_table[MLX_KEY_LEFT] == true)
+	if (data->key_table[MLX_KEY_LEFT] == true)
 		rotate_view(data, ROT_SPEED);
-	else if (data->key_table[MLX_KEY_RIGHT] == true)
+	if (data->key_table[MLX_KEY_RIGHT] == true)
 		rotate_view(data, -ROT_SPEED);
 	if (data->key_table[MLX_KEY_W] == true)
 		move_player(data, DIR_FORWARD);
