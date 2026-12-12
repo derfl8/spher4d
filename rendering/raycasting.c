@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:46:08 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/11 20:35:41 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/12 20:28:11 by abegou           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,7 @@ static void	draw_to_buffer(t_data *data, int tex_x, double step,
 		pix_end = SHEIGHT;
 	i = 0;
 	while (i < pix_start)
-	{
-		render->color[i] = data->texture.sky;
-		i++;
-	}
+		render->color[i++] = data->texture.sky;
 	while (i < pix_end)
 	{
 		render->color[i] = get_pixel(data, tex_x, tex_pos);
@@ -67,10 +64,7 @@ static void	draw_to_buffer(t_data *data, int tex_x, double step,
 		i++;
 	}
 	while (i < SHEIGHT)
-	{
-		render->color[i] = data->texture.floor;
-		i++;
-	}
+		render->color[i++] = data->texture.floor;
 }
 
 static void	draw_from_texture(t_data *data, int tex_x, t_render_data *render)
