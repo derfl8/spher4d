@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 20:46:26 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/12 20:56:42 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:57:52 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ void	move_side(t_data *data, t_direction direction, t_intmap *new)
 		}
 	}
 }
+
 void	move_player(t_data *data, t_direction direction)
 {
 	t_intmap	new;

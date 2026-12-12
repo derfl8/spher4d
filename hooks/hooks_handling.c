@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:58:06 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/12 20:47:16 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:58:28 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ void	hook_handler(t_data *data)
 	if (data->key_table[MLX_KEY_D] == true)
 		move_player(data, DIR_RIGHT);
 	if (data->map.map[(int) data->player.coords->x]
-			[(int) data->player.coords->y] == '1')
+		[(int) data->player.coords->y] == '1')
 		printf("player.pos\n");
 }
