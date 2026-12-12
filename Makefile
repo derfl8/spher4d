@@ -25,6 +25,7 @@ vector/vector_angle.c		\
 vector/vec_alloc.c			\
 hooks/mlx_hooks.c			\
 hooks/hooks_handling.c		\
+hooks/movement.c			\
 rendering/raycasting.c		\
 rendering/dda.c				\
 

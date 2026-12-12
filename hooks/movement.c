@@ -1,0 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   movement.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 20:46:26 by aldecour          #+#    #+#             */
+/*   Updated: 2026/12/12 20:56:42 by aldecour         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../header/hooks.h"
+
+t_intmap	pick_side_dir(t_data *data, t_direction direction, t_vec *dir)
+{
+	t_intmap	new_pos;
+
+	if (direction == DIR_LEFT)
+	{
+		new_pos.x = (int)(data->player.coords->x - dir->x * (MOV_SPEED + 0.3));
+		new_pos.y = (int)(data->player.coords->y - dir->y * (MOV_SPEED + 0.3));
+	}
+	else
+	{
+		new_pos.x = (int)(data->player.coords->x + dir->x * (MOV_SPEED + 0.3));
+		new_pos.y = (int)(data->player.coords->y + dir->y * (MOV_SPEED + 0.3));
+	}
+	return (new_pos);
+}
+
+t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *dir)
+{
+	t_intmap	new_pos;
+
+	if (direction == DIR_FORWARD)
+	{
+		new_pos.x = (int)(data->player.coords->x + dir->x * (MOV_SPEED + 0.3));
+		new_pos.y = (int)(data->player.coords->y + dir->y * (MOV_SPEED + 0.3));
+	}
+	else if (direction == DIR_BACKWARD)
+	{
+		new_pos.x = (int)(data->player.coords->x - dir->x * (MOV_SPEED + 0.3));
+		new_pos.y = (int)(data->player.coords->y - dir->y * (MOV_SPEED + 0.3));
+	}
+	else
+		new_pos = pick_side_dir(data, direction, data->player.plane);
+	return (new_pos);
+}
+
+void	move_side(t_data *data, t_direction direction, t_intmap *new)
+{
+	if (direction == DIR_LEFT)
+	{
+		if (data->map.map[new->x][new->y] != '1')
+		{
+			data->player.coords->x -= data->player.plane->x * MOV_SPEED;
+			data->player.coords->y -= data->player.plane->y * MOV_SPEED;
+		}
+	}
+	else if (direction == DIR_RIGHT)
+	{
+		if (data->map.map[new->x][new->y] != '1')
+		{
+			data->player.coords->x += data->player.plane->x * MOV_SPEED;
+			data->player.coords->y += data->player.plane->y * MOV_SPEED;
+		}
+	}
+}
+void	move_player(t_data *data, t_direction direction)
+{
+	t_intmap	new;
+	t_intmap	current;
+
+	new = pick_direction(data, direction, data->player.dir);
+	current.x = (int) data->player.coords->x;
+	current.y = (int) data->player.coords->y;
+	if (direction == DIR_FORWARD)
+	{
+		if (data->map.map[new.x][new.y] != '1')
+		{
+			data->player.coords->x += data->player.dir->x * MOV_SPEED;
+			data->player.coords->y += data->player.dir->y * MOV_SPEED;
+		}
+	}
+	else if (direction == DIR_BACKWARD)
+	{
+		if (data->map.map[new.x][new.y] != '1')
+		{
+			data->player.coords->x -= data->player.dir->x * MOV_SPEED;
+			data->player.coords->y -= data->player.dir->y * MOV_SPEED;
+		}
+	}
+	move_side(data, direction, &new);
+}

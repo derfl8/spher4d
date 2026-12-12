@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:41:58 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/11 20:22:46 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/12 20:49:45 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,13 @@ typedef enum e_direction
 	DIR_RIGHT,
 }		t_direction;
 
+//events handling
 void	key_up_hook(int key, void *param);
 void	key_down_hook(int key, void *param);
 void	window_hook(int event, void *param);
 void	hook_handler(struct s_data *data);
+
+//movement
+void	move_player(t_data *data, t_direction direction);
 
 #endif
