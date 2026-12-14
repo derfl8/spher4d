@@ -28,6 +28,9 @@ typedef enum e_direction
 void	key_up_hook(int key, void *param);
 void	key_down_hook(int key, void *param);
 void	window_hook(int event, void *param);
+
 void	hook_handler(struct s_data *data);
+
+void	move_player(struct s_data *data, t_direction direction);
 
 #endif
