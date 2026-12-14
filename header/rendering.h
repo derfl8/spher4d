@@ -46,7 +46,7 @@ typedef struct s_render_data
 	int			line_height;
 }				t_render_data;
 
-mlx_color		get_pixel(t_data *data, int tex_x, double tex_pos);
+mlx_color		get_pixel(struct s_data *data, int tex_x, double tex_pos);
 void			raycasting(void *arg);
 //perform dda
 double			dda_start(struct s_data *data, t_vec ray_dir);
