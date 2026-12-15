@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 20:46:26 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/15 18:06:05 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:07:57 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static t_intmap	pick_direction(t_data *data, t_direction direction, t_vec *dir)
 		new_pos.y = (int)(data->player.coords->y - dir->y * (MOV_SPEED + 0.3));
 	}
 	else
-		new_pos = pick_side_dir(data, direction, data->player.plane);
+		new_pos = check_side_dir(data, direction, data->player.plane);
 	return (new_pos);
 }
 
