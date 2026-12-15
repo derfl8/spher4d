@@ -12,26 +12,6 @@
 
 #include "../header/rendering.h"
 
-static mlx_color	get_pixel(t_data *data, int tex_x, double tex_pos)
-{
-	mlx_color	color;
-
-	color.rgba = GREEN;
-	if (data->side_hit == SIDE_N)
-		color = mlx_get_image_pixel(data->mlx, data->texture.no.img, tex_x,
-				(int)tex_pos);
-	else if (data->side_hit == SIDE_S)
-		color = mlx_get_image_pixel(data->mlx, data->texture.so.img, tex_x,
-				(int)tex_pos);
-	else if (data->side_hit == SIDE_E)
-		color = mlx_get_image_pixel(data->mlx, data->texture.ea.img, tex_x,
-				(int)tex_pos);
-	else if (data->side_hit == SIDE_W)
-		color = mlx_get_image_pixel(data->mlx, data->texture.we.img, tex_x,
-				(int)tex_pos);
-	return (color);
-}
-
 static void	draw_to_buffer(t_data *data, int tex_x, double step,
 		t_render_data *render)
 {
@@ -48,20 +28,12 @@ static void	draw_to_buffer(t_data *data, int tex_x, double step,
 	pix_end = render->line_height / 2 + SHEIGHT / 2;
 	if (pix_end >= SHEIGHT)
 		pix_end = SHEIGHT;
-	i = 0;
 	while (i < pix_start)
 		render->color[i++] = data->texture.sky;
 	while (i < pix_end)
 	{
-		render->color[i] = get_pixel(data, tex_x, tex_pos);
-		if (data->side_hit == SIDE_E || data->side_hit == SIDE_W)
-		{
-			render->color[i].r = render->color[i].r / 2;
-			render->color[i].g = render->color[i].g / 2;
-			render->color[i].b = render->color[i].b / 2;
-		}
+		render->color[i++] = get_pixel(data, tex_x, tex_pos);
 		tex_pos += step;
-		i++;
 	}
 	while (i < SHEIGHT)
 		render->color[i++] = data->texture.floor;
@@ -87,7 +59,6 @@ static void	draw_column(t_data *data, t_render_data *render)
 	double	wall_x;
 	int		tex_x;
 
-	render->line_height = (int)(SHEIGHT / render->wall_dist);
 	if (data->side_hit == SIDE_N || data->side_hit == SIDE_S)
 		wall_x = data->player.coords->y + render->wall_dist * render->ray_dir.y;
 	else
@@ -128,9 +99,9 @@ static void	ray_loop(t_data *data)
 		render.wall_dist = dda_start(data, render.ray_dir);
 		if (render.wall_dist < 0.0001)
 			render.wall_dist = 0.0001;
+		render.line_height = (int)(SHEIGHT / render.wall_dist);
 		draw_column(data, &render);
-		x++;
-		mlx_set_image_region(data->mlx, data->img, x, 0, 1, SHEIGHT,
+		mlx_set_image_region(data->mlx, data->img, x++, 0, 1, SHEIGHT,
 			render.color);
 	}
 }

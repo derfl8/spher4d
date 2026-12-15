@@ -12,7 +12,5 @@ ptdr/*
 cub3D
 compile_flags.txt
 libmlx.so
-MacroLibX
-macroLibX/
 obj/
 vgcore.*

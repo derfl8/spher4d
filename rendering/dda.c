@@ -12,6 +12,32 @@
 
 #include "../header/rendering.h"
 
+mlx_color	get_pixel(t_data *data, int tex_x, double tex_pos)
+{
+	mlx_color	color;
+
+	color.rgba = GREEN;
+	if (data->side_hit == SIDE_N)
+		color = mlx_get_image_pixel(data->mlx, data->texture.no.img, tex_x,
+				(int)tex_pos);
+	else if (data->side_hit == SIDE_S)
+		color = mlx_get_image_pixel(data->mlx, data->texture.so.img, tex_x,
+				(int)tex_pos);
+	else if (data->side_hit == SIDE_E)
+		color = mlx_get_image_pixel(data->mlx, data->texture.ea.img, tex_x,
+				(int)tex_pos);
+	else if (data->side_hit == SIDE_W)
+		color = mlx_get_image_pixel(data->mlx, data->texture.we.img, tex_x,
+				(int)tex_pos);
+	if (data->side_hit == SIDE_E || data->side_hit == SIDE_W)
+	{
+		color.r = color.r / 2;
+		color.g = color.g / 2;
+		color.b = color.b / 2;
+	}
+	return (color);
+}
+
 t_dda_data	dda_init(t_intmap map, t_vec delta, t_vec ray_dir, t_vec p_coords)
 {
 	t_dda_data		data;
