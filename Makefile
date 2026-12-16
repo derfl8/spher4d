@@ -1,9 +1,9 @@
 NAME		= cub3D
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g -Ofast
+CC			= clang
+CFLAGS		= -Wall -Wextra -Werror -g -O3
 
-#MLX			= MacroLibX
-#MLX_LIB		= $(MLX)/libmlx.so
+MLX			= macroLibX
+MLX_LIB		= $(MLX)/libmlx.so
 LIBFT_PATH	= libft
 LIBFT		= $(LIBFT_PATH)/libft.a
 
@@ -12,12 +12,22 @@ LIBS		= $(LIBFT) $(MLX_LIB) -lSDL2 -lm
 
 OBJPATH		= obj/
 SRCS		=				\
-test_main.c					\
-vector/vector_utils.c		\
+main.c						\
+parsing/utils.c				\
+parsing/read_file.c			\
+parsing/parse_file.c		\
+parsing/map.c				\
+parsing/map_aggregator.c	\
 vector/vector_math.c		\
+vector/vector_math2.c		\
 vector/vector_len.c			\
 vector/vector_angle.c		\
-#parsing/parsing.c			\
+vector/vec_alloc.c			\
+hooks/mlx_hooks.c			\
+hooks/hooks_handling.c		\
+hooks/movement.c			\
+rendering/raycasting.c		\
+rendering/dda.c				\
 
 OBJS		= $(SRCS:%.c=$(OBJPATH)%.o)
 
@@ -41,10 +51,12 @@ bonus: all
 clean:
 	rm -rf $(OBJPATH)
 	make -C $(LIBFT_PATH) clean
+	make -C $(MLX) clean
 
 fclean: clean
 	rm -f $(NAME)
 	make -C $(LIBFT_PATH) fclean
+	make -C $(MLX) fclean
 
 re: fclean all
 
