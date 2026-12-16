@@ -75,3 +75,5 @@ You can also take a look at the files in the folder `maps` to see how a map conf
 [Cool raycasting concept guide](https://lodev.org/cgtutor/raycasting.html)
 . It explains the maths pretty simply and shows visual examples.\
 [Another insight on raycasting basics and history](https://xitog.github.io/dgx/passetemps/tech_raycasting_fr.html).
+[Flood fill — Wikipedia](https://en.wikipedia.org/wiki/Flood_fill) — the classic alternative to the neighbor check, studied to compare both approaches.
+[stb_image](https://github.com/nothings/stb/blob/master/stb_image.h) — the image loader used by MacroLibX, to know which texture formats are accepted (PNG, JPG, BMP…).
