@@ -6,7 +6,7 @@
 /*   By: aldecour <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:34:29 by aldecour          #+#    #+#             */
-/*   Updated: 2026/11/28 17:26:06 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:00:38 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ t_vec		vec_vid(const t_vec vec, double divisor);
 
 double		vec_angle(const t_vec *vec);
 double		vec_dot_product(const t_vec *vec1, const t_vec *vec2);
-//double		vec_cross_product(const t_vec *vec1, const t_vec *vec2);
 double		vec_angle_between(const t_vec *vec1, const t_vec *vec2);
 
 t_vec		*vec_rotate(t_vec *vec, const double angle);
