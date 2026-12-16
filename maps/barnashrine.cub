@@ -1,7 +1,7 @@
-SO ./textures/babonnet.jpg
+SO ./textures/babonnetv2.jpg
 NO ./textures/BarnabeMilkshake.png
 WE ./textures/barnabonnet.png
-EA ./textures/barnatexan.jpg
+EA ./textures/barnatexanv2.jpg
 
 
 F 194,178,128
