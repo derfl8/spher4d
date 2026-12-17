@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   spher4d.h                                       :+:      :+:    :+:   */
+/*   spher4d.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abegou <abegou@student.42.fr>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:56:38 by abegou            #+#    #+#             */
-/*   Updated: 2026/12/11 19:05:48 by aldecour         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:02:52 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,8 @@ typedef struct s_data
 	mlx_context		mlx;
 	mlx_window		win;
 	mlx_image		img;
+	mlx_channel		channel;
+	mlx_sound		wololo;
 	bool			key_table[MLX_KEY_RGUI];
 	int				buttons_pressed;
 	int				side_hit;

@@ -6,7 +6,7 @@
 /*   By: abegou <abegou@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:16:01 by aldecour          #+#    #+#             */
-/*   Updated: 2026/12/12 20:19:22 by abegou           ###   ########.fr       */
+/*   Updated: 2026/12/17 21:15:00 by aldecour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,10 @@ void	cleanup(t_data *data)
 			mlx_destroy_image(data->mlx, data->texture.ea.img);
 		if (data->texture.we.img)
 			mlx_destroy_image(data->mlx, data->texture.we.img);
+		if (data->channel)
+			mlx_destroy_audio_channel(data->mlx, data->channel);
+		if (data->wololo)
+			mlx_destroy_sound(data->mlx, data->wololo);
 		mlx_destroy_context(data->mlx);
 	}
 	free(data->texture.no.path);
@@ -66,6 +70,12 @@ void	mlx_setup(t_data *data)
 		|| !data->texture.we.img || !data->texture.ea.img)
 		err_exit(data, "Invalid Texture");
 	mlx_set_fps_goal(data->mlx, FPS_GOAL);
+	data->channel = mlx_new_audio_channel(data->mlx);	//err not handled
+	data->wololo =mlx_new_sound_from_wav(data->mlx, "wololo.wav", NULL);	//err not handled
+	if (!data->channel || !data->wololo)
+		err_exit(data, "Sound Errror");
+	mlx_set_channel_speed(data->mlx, data->channel, 1);
+	mlx_set_channel_volume(data->mlx, data->channel, 1, 1);
 }
 
 void	set_direction(t_data *data)
